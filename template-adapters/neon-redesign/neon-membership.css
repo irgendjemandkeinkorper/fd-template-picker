@@ -1,0 +1,56 @@
+/* Neon · Membership "Member cards"
+   Existing Custom block (Membership C - Card Ledger, .mbc markup) restyled, no HTML change.
+   Section Settings → Classes: neon-cards */
+
+body .q-layout main.q-page .neon-cards.neon-cards[data-test-id] .mbc__h2 {
+  font-family: "Tilt Neon", "Trebuchet MS", sans-serif !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: clamp(40px, 6vw, 72px) !important;
+  color: color-mix(in srgb, var(--q-accent) 35%, #fff) !important;
+  text-shadow: 0 0 6px var(--q-accent), 0 0 22px var(--q-accent), 0 0 48px color-mix(in srgb, var(--q-accent) 55%, transparent);
+}
+
+/* Tiers drawn as physical cards, each lit a little brighter */
+body .q-layout main.q-page .neon-cards.neon-cards[data-test-id] .mbc__cards { gap: 28px !important; padding: 12px 0 8px; }
+body .q-layout main.q-page .neon-cards.neon-cards[data-test-id] .mbc__card {
+  aspect-ratio: 1.586;
+  border-radius: 16px !important;
+  border: 0 !important;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--q-dark) 70%, var(--q-primary)), color-mix(in srgb, var(--q-dark) 70%, #000)) !important;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+}
+body .q-layout main.q-page .neon-cards.neon-cards[data-test-id] .mbc--par { box-shadow: 0 0 0 1px color-mix(in srgb, var(--q-secondary) 45%, transparent); }
+body .q-layout main.q-page .neon-cards.neon-cards[data-test-id] .mbc--bal { box-shadow: 0 0 0 2px var(--q-secondary), 0 0 26px color-mix(in srgb, var(--q-secondary) 50%, transparent); transform: rotate(-2deg); }
+body .q-layout main.q-page .neon-cards.neon-cards[data-test-id] .mbc--cir { box-shadow: 0 0 0 2px var(--q-accent), 0 0 30px color-mix(in srgb, var(--q-accent) 55%, transparent); transform: rotate(2deg); }
+body .q-layout main.q-page .neon-cards.neon-cards[data-test-id] .mbc__chip {
+  position: absolute; top: 20px; left: 20px;
+  width: 44px !important; height: 32px !important;
+  border: 0 !important; border-radius: 6px;
+  background: linear-gradient(135deg, #e7d39a, #a88a45) !important;
+}
+body .q-layout main.q-page .neon-cards.neon-cards[data-test-id] .mbc__tier { font-family: "Tilt Neon", "Trebuchet MS", sans-serif !important; letter-spacing: 0 !important; font-size: 28px !important; text-transform: none !important; }
+body .q-layout main.q-page .neon-cards.neon-cards[data-test-id] .mbc__rate { color: var(--q-accent) !important; }
+
+/* Benefit ledger: lit header rule, glowing tick values */
+body .q-layout main.q-page .neon-cards.neon-cards[data-test-id] .mbc__table th { color: var(--q-secondary) !important; border-bottom: 1px solid var(--q-secondary) !important; box-shadow: 0 1px 8px -4px var(--q-secondary); }
+body .q-layout main.q-page .neon-cards.neon-cards[data-test-id] .mbc__table td { font-family: "Space Mono", "Courier New", monospace; border-color: color-mix(in srgb, var(--q-secondary) 18%, transparent) !important; }
+body .q-layout main.q-page .neon-cards.neon-cards[data-test-id] .mbc__table td:last-child { color: color-mix(in srgb, var(--q-accent) 40%, #fff); }
+
+/* Points redemption as a row of lit tubes */
+body .q-layout main.q-page .neon-cards.neon-cards[data-test-id] .mbc__redeem > div, body .q-layout main.q-page .neon-cards.neon-cards[data-test-id] .mbc__redeem li {
+  border-color: color-mix(in srgb, var(--q-accent) 50%, transparent) !important;
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--q-accent) 15%, transparent);
+}
+body .q-layout main.q-page .neon-cards.neon-cards[data-test-id] .mbc a, body .q-layout main.q-page .neon-cards.neon-cards[data-test-id] .mbc .mbc__cta {
+  border-radius: 999px !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--q-accent) 60%, transparent);
+}
+
+@media (max-width: 760px) {
+  body .q-layout main.q-page .neon-cards.neon-cards[data-test-id] .mbc__card { transform: none !important; }
+}
