@@ -29,7 +29,7 @@ test('Hub preserves the approved A–I mapping and reviewed catalog sources with
     assert.equal(template.sourceUrl, catalog.variants.find(variant => variant.id === template.id).sourceUrl);
     assert.ok(fs.existsSync(new URL(`../${template.thumbnail.src.split('?')[0]}`, import.meta.url)));
   }
-  assert.equal(model.templates.find(template => template.letter === 'F').thumbnail.slotId, 'hero');
+  assert.equal(model.templates.find(template => template.letter === 'F').thumbnail.slotId, 'page');
   assert.equal(JSON.stringify({ catalog, data }), snapshot);
 });
 
@@ -91,4 +91,33 @@ test('Hub refuses extra designs and foreign source links rather than silently sh
   const foreign = structuredClone(catalog);
   foreign.variants[0].sourceUrl = 'https://unverified.example/';
   assert.throws(() => createTemplateHubModel(foreign, data), /does not match the catalog/);
+});
+
+test('tall stitched page previews are reviewed local captures that scroll inside the card', () => {
+  const model = createTemplateHubModel(catalog, data);
+  for (const template of model.templates) {
+    const source = data.templates.find(item => item.id === template.id).demoSite.pagePreview;
+    assert.match(template.thumbnail.src, /^screenshots\/demos\/[a-z]+-page\.jpg\?v=[a-f0-9]{12}$/);
+    assert.equal(template.thumbnail.scrollable, true);
+    assert.ok(source.height > source.width * 2, `${template.displayName} preview should show more than the hero`);
+    assert.deepEqual(source.sourceUrls.slice(1), [`${template.homepageUrl}food-drink/`, `${template.homepageUrl}membership/`]);
+    const bytes = fs.readFileSync(new URL(`../${source.image}`, import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), source.imageSha256);
+  }
+  const root = renderTemplateHub(catalog, data, { document });
+  const scrollers = descendants(root).filter(node => node.className === 'hub-card__scroller');
+  assert.equal(scrollers.length, 9);
+  assert.ok(scrollers.every(node => node.tabIndex === 0 && node.attributes.role === 'region' && /Scroll/.test(node.attributes['aria-label'])));
+  for (const mutate of [
+    item => { item.demoSite.pagePreview.image = '../outside.jpg'; },
+    item => { item.demoSite.pagePreview.imageSha256 = 'nope'; },
+    item => { delete item.demoSite.pagePreview.reviewedAt; },
+  ]) {
+    const invalid = structuredClone(data);
+    mutate(invalid.templates[4]);
+    assert.throws(() => createTemplateHubModel(catalog, invalid), /reviewed/);
+  }
+  const fallback = structuredClone(data);
+  delete fallback.templates[0].demoSite.pagePreview;
+  assert.equal(createTemplateHubModel(catalog, fallback).templates[0].thumbnail.slotId, 'hero');
 });

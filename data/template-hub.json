@@ -88,6 +88,29 @@
           "header": "#191b25",
           "primary": "#a37721",
           "secondary": "#e4c873"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/showcase-page.jpg",
+          "width": 900,
+          "height": 2647,
+          "imageSha256": "c3cad3f23c749ffb3c36661876b927a85a0f28bc343800a62067e7a5d13e7543",
+          "reviewedAt": "2026-12-02T09:20:00.000Z",
+          "capturedAt": "2026-12-02T09:20:00.000Z",
+          "sourceUrls": [
+            "https://template-showcase-demo-indy-consumer.netlify.app/variant-a-circuit/",
+            "https://template-showcase-demo-indy-consumer.netlify.app/food-drink/",
+            "https://template-showcase-demo-indy-consumer.netlify.app/membership/"
+          ],
+          "contents": [
+            "Homepage (header, Now Showing, explore section)",
+            "Food & Drink page",
+            "Membership page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once)."
         }
       }
     },
@@ -136,6 +159,29 @@
           "header": "#34202c",
           "primary": "#8e344a",
           "secondary": "#dfb2ba"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/reel-page.jpg",
+          "width": 900,
+          "height": 2525,
+          "imageSha256": "10d28354bbead45e0679772c9098e775dbf3768c987fb72ada7080b80ea07a8d",
+          "reviewedAt": "2026-12-02T09:20:00.000Z",
+          "capturedAt": "2026-12-02T09:20:00.000Z",
+          "sourceUrls": [
+            "https://template-reel-indy-consumer.netlify.app/variant-b-rep/",
+            "https://template-reel-indy-consumer.netlify.app/food-drink/",
+            "https://template-reel-indy-consumer.netlify.app/membership/"
+          ],
+          "contents": [
+            "Homepage (header, Now Showing, explore section)",
+            "Food & Drink page",
+            "Membership page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once)."
         }
       }
     },
@@ -184,6 +230,29 @@
           "header": "#092d34",
           "primary": "#087f82",
           "secondary": "#71dbcc"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/neon-page.jpg",
+          "width": 900,
+          "height": 1966,
+          "imageSha256": "94bb1b3704f9faff9f01ec140b10c55a0adc86dfb17bb9e1e5b7846294de4e3d",
+          "reviewedAt": "2026-12-02T09:20:00.000Z",
+          "capturedAt": "2026-12-02T09:20:00.000Z",
+          "sourceUrls": [
+            "https://template-neon-indy-consumer.netlify.app/variant-c-late/",
+            "https://template-neon-indy-consumer.netlify.app/food-drink/",
+            "https://template-neon-indy-consumer.netlify.app/membership/"
+          ],
+          "contents": [
+            "Homepage (header, Now Showing, explore section)",
+            "Food & Drink page",
+            "Membership page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once)."
         }
       }
     },
@@ -232,6 +301,29 @@
           "header": "#432a36",
           "primary": "#b84f3a",
           "secondary": "#f2b7a0"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/cameo-page.jpg",
+          "width": 900,
+          "height": 2657,
+          "imageSha256": "7174a194c4b7d83f4dcf865140f321c4eab3894957b21f2f92712444a1a825d8",
+          "reviewedAt": "2026-12-02T09:20:00.000Z",
+          "capturedAt": "2026-12-02T09:20:00.000Z",
+          "sourceUrls": [
+            "https://template-cameo-indy-consumer.netlify.app/variant-d-odd/",
+            "https://template-cameo-indy-consumer.netlify.app/food-drink/",
+            "https://template-cameo-indy-consumer.netlify.app/membership/"
+          ],
+          "contents": [
+            "Homepage (header, Now Showing, explore section)",
+            "Food & Drink page",
+            "Membership page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once)."
         }
       }
     },
@@ -280,6 +372,29 @@
           "header": "#102e4c",
           "primary": "#235d98",
           "secondary": "#b0cde9"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/metropolis-page.jpg",
+          "width": 900,
+          "height": 2467,
+          "imageSha256": "0c1c094bb0714f69d30d1672cd84dedf352a5f3fb7a2139d917ac41e3c3277a5",
+          "reviewedAt": "2026-12-02T09:20:00.000Z",
+          "capturedAt": "2026-12-02T09:20:00.000Z",
+          "sourceUrls": [
+            "https://template-metropolis-indy-consumer.netlify.app/variant-e-grid/",
+            "https://template-metropolis-indy-consumer.netlify.app/food-drink/",
+            "https://template-metropolis-indy-consumer.netlify.app/membership/"
+          ],
+          "contents": [
+            "Homepage (header, Now Showing, explore section)",
+            "Food & Drink page",
+            "Membership page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once)."
         }
       }
     },
@@ -328,6 +443,29 @@
           "header": "#202126",
           "primary": "#55565c",
           "secondary": "#d0c9ba"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/encore-page.jpg",
+          "width": 900,
+          "height": 1890,
+          "imageSha256": "1f5910a8fe6bc885b2441daf15556767d11b4b6c80281796c465fbab48bd0d3a",
+          "reviewedAt": "2026-12-02T09:20:00.000Z",
+          "capturedAt": "2026-12-02T09:20:00.000Z",
+          "sourceUrls": [
+            "https://template-encore-indy-consumer.netlify.app/variant-f-concrete/",
+            "https://template-encore-indy-consumer.netlify.app/food-drink/",
+            "https://template-encore-indy-consumer.netlify.app/membership/"
+          ],
+          "contents": [
+            "Homepage (header, Now Showing, explore section)",
+            "Food & Drink page",
+            "Membership page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once)."
         }
       }
     },
@@ -376,6 +514,29 @@
           "header": "#28203d",
           "primary": "#704cb0",
           "secondary": "#d4b7ef"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/splice-page.jpg",
+          "width": 900,
+          "height": 2072,
+          "imageSha256": "5b97ece8c3d2f3742cf6980409aa4b5996e100a3bfe433c7fcb65ebe0e01642b",
+          "reviewedAt": "2026-12-02T09:20:00.000Z",
+          "capturedAt": "2026-12-02T09:20:00.000Z",
+          "sourceUrls": [
+            "https://template-splice-indy-consumer.netlify.app/variant-g-cut/",
+            "https://template-splice-indy-consumer.netlify.app/food-drink/",
+            "https://template-splice-indy-consumer.netlify.app/membership/"
+          ],
+          "contents": [
+            "Homepage (header, Now Showing, explore section)",
+            "Food & Drink page",
+            "Membership page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once)."
         }
       }
     },
@@ -424,6 +585,29 @@
           "header": "#1e342a",
           "primary": "#35674c",
           "secondary": "#bccfad"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/prologue-page.jpg",
+          "width": 900,
+          "height": 2111,
+          "imageSha256": "9a5613899d64798326e5018f4894c6e9ef190286070c47213a6fe5be4b9b3c94",
+          "reviewedAt": "2026-12-02T09:20:00.000Z",
+          "capturedAt": "2026-12-02T09:20:00.000Z",
+          "sourceUrls": [
+            "https://template-prologue-indy-consumer.netlify.app/variant-h-storybook/",
+            "https://template-prologue-indy-consumer.netlify.app/food-drink/",
+            "https://template-prologue-indy-consumer.netlify.app/membership/"
+          ],
+          "contents": [
+            "Homepage (header, Now Showing, explore section)",
+            "Food & Drink page",
+            "Membership page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once)."
         }
       }
     },
@@ -472,6 +656,29 @@
           "header": "#253740",
           "primary": "#526d7a",
           "secondary": "#ccd8db"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/pause-page.jpg",
+          "width": 900,
+          "height": 2506,
+          "imageSha256": "493ff6f07c346a4f49b1cd0c85e055e448714d7cddb8dc154b3c0f70112b3fe3",
+          "reviewedAt": "2026-12-02T09:20:00.000Z",
+          "capturedAt": "2026-12-02T09:20:00.000Z",
+          "sourceUrls": [
+            "https://template-pause-indy-consumer.netlify.app/variant-i-ma/",
+            "https://template-pause-indy-consumer.netlify.app/food-drink/",
+            "https://template-pause-indy-consumer.netlify.app/membership/"
+          ],
+          "contents": [
+            "Homepage (header, Now Showing, explore section)",
+            "Food & Drink page",
+            "Membership page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once)."
         }
       }
     }

@@ -27,6 +27,21 @@ function thumbnailFor(catalog, template, displayName) {
       || !preview.reviewedAt || !(preview.width > 0 && preview.height > 0)) {
       throw new Error('Hub demo preview must be a reviewed local screenshot');
     }
+    // A stitched capture of the whole demo (homepage, Food & Drink, Membership) is preferred over the hero clip.
+    const pagePreview = template.demoSite?.pagePreview;
+    if (pagePreview) {
+      if (!/^screenshots\/demos\/[a-z-]+-page\.jpg$/.test(pagePreview.image)
+        || !/^[a-f0-9]{64}$/.test(pagePreview.imageSha256 ?? '')
+        || !pagePreview.reviewedAt || !(pagePreview.width > 0 && pagePreview.height > 0)) {
+        throw new Error('Hub page preview must be a reviewed local screenshot');
+      }
+      return {
+        src: `${pagePreview.image}?v=${pagePreview.imageSha256.slice(0, 12)}`,
+        alt: `${displayName} demo: homepage, food and drink page and membership page`,
+        width: pagePreview.width, height: pagePreview.height,
+        slotId: 'page', sourceOptionId: null, scrollable: true,
+      };
+    }
     return {
       src: `${preview.image}?v=${preview.imageSha256.slice(0, 12)}`,
       alt: `${displayName} homepage with a native showtimes hero`,
@@ -149,8 +164,19 @@ export function renderTemplateHub(catalog, data, { document: ownerDocument = glo
     image.height = template.thumbnail.height;
     image.loading = 'lazy';
     image.decoding = 'async';
+    let media = image;
+    if (template.thumbnail.scrollable) {
+      // Tall previews scroll inside a fixed-height frame; the frame is focusable so keyboards can scroll it too.
+      media = element('div', 'hub-card__scroller');
+      media.tabIndex = 0;
+      media.setAttribute('role', 'region');
+      media.setAttribute('aria-label', `${template.displayName} preview. Scroll to see more of the demo.`);
+      const hint = element('span', 'hub-card__hint', 'Scroll to see more');
+      hint.setAttribute('aria-hidden', 'true');
+      media.append(image, hint);
+    }
     image.addEventListener('error', () => {
-      image.replaceWith(element('p', 'hub-card__status', 'The image is unavailable. You can still open the current demo.'));
+      media.replaceWith(element('p', 'hub-card__status', 'The image is unavailable. You can still open the current demo.'));
     }, { once: true });
     const body = element('div', 'hub-card__body');
     const title = element('h2', 'hub-card__title', template.displayName);
@@ -168,7 +194,7 @@ export function renderTemplateHub(catalog, data, { document: ownerDocument = glo
       element('p', 'hub-card__description', template.description),
       actions,
     );
-    card.append(image, body);
+    card.append(media, body);
     grid.append(card);
   }
   root.append(grid);
