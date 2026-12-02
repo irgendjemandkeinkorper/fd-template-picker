@@ -18,7 +18,7 @@ test('all customer choices and Hub labels use the approved names', () => {
       assert.ok(designName(option,catalog).split(' / ').every(name => names.includes(name)));
     }
   }
-  assert.deepEqual(createTemplateHubModel(catalog,hub).templates.map(t => t.currentLabel),names);
+  assert.deepEqual(createTemplateHubModel(catalog,hub).templates.map(t => t.currentLabel),[...names,'Resonant']);
   const staleHub = structuredClone(hub); staleHub.templates[0].displayName = 'Circuit';
   assert.throws(() => createTemplateHubModel(catalog,staleHub),/approved cinema design name/);
 });

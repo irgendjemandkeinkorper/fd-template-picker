@@ -1,7 +1,7 @@
 {
   "schema": "fd-template-hub/v1",
   "title": "Explore the templates.",
-  "description": "Nine starting points for your cinema. Take a look around and find the feel you like.",
+  "description": "Ten starting points for your cinema. Take a look around and find the feel you like.",
   "notice": "Nine dedicated demos with distinct palettes, shared movies and food, and a native showtimes opener. Showtimes are display-only. Separate section showcase pages and Library packaging are deferred.",
   "nameStatus": "approved",
   "namingApproval": {
@@ -688,6 +688,56 @@
           "appearanceAltered": false,
           "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once).",
           "programme": "10 films on today's homepage (two screens, Nov 27 - Dec 31 programmed)"
+        }
+      }
+    },
+    {
+      "id": "resonant",
+      "letter": "J",
+      "displayName": "Resonant",
+      "displayNameStatus": "approved",
+      "alternatives": [],
+      "description": "A starry night-out look with neon purple and aqua accents, art-deco headlines and a rewards programme up front.",
+      "catalogStatus": "hub-only (no section-by-section options in the build picker)",
+      "demoSite": {
+        "status": "published-display-only",
+        "nativeSite": {
+          "region": "US-BETA",
+          "circuit": "MALLORY TEMPLATES",
+          "circuitId": 102,
+          "site": "Resonant"
+        },
+        "homepageUrl": "https://resonant-indy-consumer.netlify.app/",
+        "showcaseUrl": null,
+        "verification": {
+          "checkedAt": "2026-12-02T17:00:00.000Z",
+          "desktop": "passed",
+          "phone": "passed",
+          "ticketing": "display-only",
+          "programme": "6 films x 4 times a day on 10 screens, Nov 27 - Dec 31 2026"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/resonant-page.jpg",
+          "width": 900,
+          "height": 3370,
+          "imageSha256": "60dd1f22a22f6cc0536f0d2ed992f5a35df977077efa4bcc7e236cb56e00c352",
+          "reviewedAt": "2026-12-02T17:00:00.000Z",
+          "capturedAt": "2026-12-02T17:00:00.000Z",
+          "sourceUrls": [
+            "https://resonant-indy-consumer.netlify.app/",
+            "https://resonant-indy-consumer.netlify.app/now-playing/",
+            "https://resonant-indy-consumer.netlify.app/rewards/"
+          ],
+          "contents": [
+            "Homepage",
+            "Now Playing page (showtimes)",
+            "Rewards page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once. This design has no Food & Drink or Membership page, so Now Playing and Rewards are shown instead."
         }
       }
     }

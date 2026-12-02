@@ -8,6 +8,16 @@ const INITIAL_VARIANT_IDS = Object.freeze([
   'variant-g-cut', 'variant-h-storybook', 'variant-i-ma',
 ]);
 
+// Templates shown on the Templates tab that are not part of the A-I build catalog
+// (they have no section-by-section options). Each one is pinned to its demo host.
+const ADDITIONAL_TEMPLATES = Object.freeze({
+  resonant: Object.freeze({
+    displayName: 'Resonant',
+    homepageUrl: 'https://resonant-indy-consumer.netlify.app/',
+    previewPages: Object.freeze(['now-playing/', 'rewards/']),
+  }),
+});
+
 function requireText(value, field) {
   if (typeof value !== 'string' || !value.trim()) throw new Error(`Missing Hub ${field}`);
   return value.trim();
@@ -88,13 +98,50 @@ function verifiedDemo(template, displayName) {
   return { status: demo.status, homepageUrl: null, showcaseUrl: null };
 }
 
+function additionalTemplate(template, pinned, displayName, letter, nameStatus) {
+  const demo = template.demoSite ?? {};
+  const preview = demo.pagePreview;
+  if (demo.status !== 'published-display-only' || demo.homepageUrl !== pinned.homepageUrl || demo.showcaseUrl !== null
+    || demo.verification?.desktop !== 'passed' || demo.verification?.phone !== 'passed' || !demo.verification?.checkedAt) {
+    throw new Error('Additional Hub demos require matching published desktop and phone evidence');
+  }
+  if (!preview || !/^screenshots\/demos\/[a-z-]+-page\.jpg$/.test(preview.image)
+    || !/^[a-f0-9]{64}$/.test(preview.imageSha256 ?? '')
+    || !preview.reviewedAt || !(preview.width > 0 && preview.height > 0)) {
+    throw new Error('Hub page preview must be a reviewed local screenshot');
+  }
+  const expectedSources = [pinned.homepageUrl, ...pinned.previewPages.map((page) => `${pinned.homepageUrl}${page}`)];
+  if (JSON.stringify(preview.sourceUrls) !== JSON.stringify(expectedSources)) throw new Error('Hub page preview must come from the reviewed demo pages');
+  return {
+    id: template.id,
+    letter,
+    displayName,
+    nameStatus,
+    currentLabel: displayName,
+    description: requireText(template.description, 'description'),
+    sourceUrl: pinned.homepageUrl,
+    sourceLinkLabel: 'View demo ↗',
+    thumbnail: {
+      src: `${preview.image}?v=${preview.imageSha256.slice(0, 12)}`,
+      alt: `${displayName} demo: homepage, now playing page and rewards page`,
+      width: preview.width, height: preview.height,
+      slotId: 'page', sourceOptionId: null, scrollable: true,
+    },
+    demoSiteStatus: demo.status,
+    homepageUrl: pinned.homepageUrl,
+    showcaseUrl: null,
+  };
+}
+
 // This is a read-only catalog view. It neither normalizes nor saves picker choices.
 export function createTemplateHubModel(catalog, data) {
   if (data?.schema !== 'fd-template-hub/v1' || !Array.isArray(data.templates)) throw new Error('Unsupported Hub data');
   const source = new URL(requireText(catalog?.source, 'catalog source'));
   const catalogVariants = new Map((catalog.variants ?? []).map((variant) => [variant.id, variant]));
   const dataById = new Map();
+  const extras = [];
   for (const template of data.templates) {
+    if (ADDITIONAL_TEMPLATES[template?.id] && !extras.some((extra) => extra.id === template.id)) { extras.push(template); continue; }
     if (!INITIAL_VARIANT_IDS.includes(template.id) || dataById.has(template.id)) throw new Error('Hub must contain A–I once each');
     dataById.set(template.id, template);
   }
@@ -124,6 +171,13 @@ export function createTemplateHubModel(catalog, data) {
       homepageUrl: demo.homepageUrl,
       showcaseUrl: demo.showcaseUrl,
     };
+  });
+  extras.forEach((template, index) => {
+    const pinned = ADDITIONAL_TEMPLATES[template.id];
+    const displayName = requireText(template.displayName, 'display name');
+    if (displayName !== pinned.displayName || displayNames.has(displayName.toLowerCase())) throw new Error('Hub display name must match the approved cinema design name');
+    displayNames.add(displayName.toLowerCase());
+    templates.push(additionalTemplate(template, pinned, displayName, String.fromCharCode(65 + INITIAL_VARIANT_IDS.length + index), data.nameStatus));
   });
   return {
     title: requireText(data.title, 'title'),
