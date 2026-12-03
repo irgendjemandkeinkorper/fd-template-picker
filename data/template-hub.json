@@ -1,0 +1,745 @@
+{
+  "schema": "fd-template-hub/v1",
+  "title": "Explore the templates.",
+  "description": "Ten starting points for your cinema. Take a look around and find the feel you like.",
+  "notice": "Nine dedicated demos with distinct palettes, shared movies and food, and a native showtimes opener. Showtimes are display-only. Separate section showcase pages and Library packaging are deferred.",
+  "nameStatus": "approved",
+  "namingApproval": {
+    "approvedLetters": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I"
+    ],
+    "pendingLetters": [],
+    "pendingCandidates": [],
+    "nativePilotAuthorized": "Showcase"
+  },
+  "scope": {
+    "region": "US-BETA",
+    "circuit": "INDY Demo",
+    "siteProvisioningStatus": "nine-published-display-only",
+    "sourceSite": {
+      "name": "Adam Template Testing 2",
+      "siteId": 170,
+      "changed": false
+    },
+    "legacyPilot": {
+      "circuit": "Website Templates",
+      "circuitId": 103,
+      "site": "Showcase",
+      "siteId": 183,
+      "preserved": true
+    },
+    "requiredHostnamePrefix": "template-",
+    "retainedHostnameSuffix": "-indy-consumer",
+    "contentPlan": "Native booking-first homepage with shared programmed movies and concessions. Separate section showcase pages and Library packaging deferred.",
+    "screeningWindow": "October 26-29, 2026, America/Los_Angeles",
+    "processGuide": "docs/INDY-DEMO-ROLLOUT.md"
+  },
+  "templates": [
+    {
+      "id": "variant-a-circuit",
+      "letter": "A",
+      "displayName": "Showcase",
+      "displayNameStatus": "approved",
+      "alternatives": [],
+      "description": "A classic cinema layout with clear schedules and a strong focus on booking.",
+      "thumbnailSlotId": "hero",
+      "demoSite": {
+        "status": "published-display-only",
+        "nativeSiteId": 193,
+        "homepageUrl": "https://template-showcase-demo-indy-consumer.netlify.app/",
+        "showcaseUrl": null,
+        "sectionShowcasePagesStatus": "deferred",
+        "verification": {
+          "checkedAt": "2026-10-26T12:28:15.334Z",
+          "desktop": "passed",
+          "phone": "passed",
+          "evidence": "evidence/demo-refresh/desktop-captures.json",
+          "publishedScreenings": 16,
+          "dates": [
+            "2026-10-26",
+            "2026-10-27",
+            "2026-10-28",
+            "2026-10-29"
+          ],
+          "ticketing": "display-only"
+        },
+        "preview": {
+          "image": "screenshots/demos/components/showcase-hero.jpg",
+          "width": 1521,
+          "height": 609,
+          "imageSha256": "ddc440040318064a50bb7165c1bd8f5f12541c5c1a35e3f41204038b40f27cab",
+          "reviewedAt": "2026-10-26T12:28:15.334Z",
+          "sourceUrl": "https://template-showcase-demo-indy-consumer.netlify.app/variant-a-circuit/",
+          "method": "live-browser-section-clips",
+          "appearanceAltered": false
+        },
+        "palette": {
+          "accent": "#d8ab4f",
+          "background": "#f8f4e8",
+          "dark": "#1e2630",
+          "header": "#191b25",
+          "primary": "#a37721",
+          "secondary": "#e4c873"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/showcase-page.jpg",
+          "width": 900,
+          "height": 2985,
+          "imageSha256": "d8ab458732ddf02bd58419f3cb8eae826906b291daf9fbfd07b67edb0561bf0f",
+          "reviewedAt": "2026-12-02T16:30:00.000Z",
+          "capturedAt": "2026-12-02T16:30:00.000Z",
+          "sourceUrls": [
+            "https://template-showcase-demo-indy-consumer.netlify.app/variant-a-circuit/",
+            "https://template-showcase-demo-indy-consumer.netlify.app/food-drink/",
+            "https://template-showcase-demo-indy-consumer.netlify.app/membership/"
+          ],
+          "contents": [
+            "Homepage (header, Now Showing, explore section)",
+            "Food & Drink page",
+            "Membership page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once).",
+          "programme": "10 films on today's homepage (two screens, Nov 27 - Dec 31 programmed)"
+        }
+      }
+    },
+    {
+      "id": "variant-b-rep",
+      "letter": "B",
+      "displayName": "Reel",
+      "displayNameStatus": "approved",
+      "alternatives": [],
+      "description": "Elegant type and printed-programme details create a considered, editorial feel.",
+      "thumbnailSlotId": "hero",
+      "demoSite": {
+        "status": "published-display-only",
+        "nativeSiteId": 185,
+        "homepageUrl": "https://template-reel-indy-consumer.netlify.app/",
+        "showcaseUrl": null,
+        "sectionShowcasePagesStatus": "deferred",
+        "verification": {
+          "checkedAt": "2026-10-26T12:28:15.334Z",
+          "desktop": "passed",
+          "phone": "passed",
+          "evidence": "evidence/demo-refresh/desktop-captures.json",
+          "publishedScreenings": 16,
+          "dates": [
+            "2026-10-26",
+            "2026-10-27",
+            "2026-10-28",
+            "2026-10-29"
+          ],
+          "ticketing": "display-only"
+        },
+        "preview": {
+          "image": "screenshots/demos/components/reel-hero.jpg",
+          "width": 1521,
+          "height": 531,
+          "imageSha256": "045f06b921f797b689bb64b9a0462b1d82950292f0d0baffcca47ee22da82ca4",
+          "reviewedAt": "2026-10-26T12:28:15.334Z",
+          "sourceUrl": "https://template-reel-indy-consumer.netlify.app/variant-b-rep/",
+          "method": "live-browser-section-clips",
+          "appearanceAltered": false
+        },
+        "palette": {
+          "accent": "#bd8055",
+          "background": "#faf4ef",
+          "dark": "#30232a",
+          "header": "#34202c",
+          "primary": "#8e344a",
+          "secondary": "#dfb2ba"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/reel-page.jpg",
+          "width": 900,
+          "height": 2964,
+          "imageSha256": "75c19cf1d274e977bfb5e66c9909ca6474b40179a1e36fde4735960f422076a0",
+          "reviewedAt": "2026-12-02T16:30:00.000Z",
+          "capturedAt": "2026-12-02T16:30:00.000Z",
+          "sourceUrls": [
+            "https://template-reel-indy-consumer.netlify.app/variant-b-rep/",
+            "https://template-reel-indy-consumer.netlify.app/food-drink/",
+            "https://template-reel-indy-consumer.netlify.app/membership/"
+          ],
+          "contents": [
+            "Homepage (header, Now Showing, explore section)",
+            "Food & Drink page",
+            "Membership page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once).",
+          "programme": "10 films on today's homepage (two screens, Nov 27 - Dec 31 programmed)"
+        }
+      }
+    },
+    {
+      "id": "variant-c-late",
+      "letter": "C",
+      "displayName": "Neon",
+      "displayNameStatus": "approved",
+      "alternatives": [],
+      "description": "Large film imagery and compact listings bring energy to evenings that run late.",
+      "thumbnailSlotId": "hero",
+      "demoSite": {
+        "status": "published-display-only",
+        "nativeSiteId": 186,
+        "homepageUrl": "https://template-neon-indy-consumer.netlify.app/",
+        "showcaseUrl": null,
+        "sectionShowcasePagesStatus": "deferred",
+        "verification": {
+          "checkedAt": "2026-10-26T12:28:15.334Z",
+          "desktop": "passed",
+          "phone": "passed",
+          "evidence": "evidence/demo-refresh/desktop-captures.json",
+          "publishedScreenings": 16,
+          "dates": [
+            "2026-10-26",
+            "2026-10-27",
+            "2026-10-28",
+            "2026-10-29"
+          ],
+          "ticketing": "display-only"
+        },
+        "preview": {
+          "image": "screenshots/demos/components/neon-hero.jpg",
+          "width": 1521,
+          "height": 450,
+          "imageSha256": "466e8e9d6fcda48d82cd30d15f96fa04e13421b9e1fbc1a274b841c04fa82833",
+          "reviewedAt": "2026-10-26T12:28:15.334Z",
+          "sourceUrl": "https://template-neon-indy-consumer.netlify.app/variant-c-late/",
+          "method": "live-browser-section-clips",
+          "appearanceAltered": false
+        },
+        "palette": {
+          "accent": "#ceef68",
+          "background": "#f0faf7",
+          "dark": "#102e33",
+          "header": "#092d34",
+          "primary": "#087f82",
+          "secondary": "#71dbcc"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/neon-page.jpg",
+          "width": 900,
+          "height": 1975,
+          "imageSha256": "3aa14cd3fd8f38983875b4a3a3602ca8d07581ad6b71dd1f7621d8a5075fdb78",
+          "reviewedAt": "2026-12-02T16:30:00.000Z",
+          "capturedAt": "2026-12-02T16:30:00.000Z",
+          "sourceUrls": [
+            "https://template-neon-indy-consumer.netlify.app/variant-c-late/",
+            "https://template-neon-indy-consumer.netlify.app/food-drink/",
+            "https://template-neon-indy-consumer.netlify.app/membership/"
+          ],
+          "contents": [
+            "Homepage (header, Now Showing, explore section)",
+            "Food & Drink page",
+            "Membership page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once).",
+          "programme": "10 films on today's homepage (two screens, Nov 27 - Dec 31 programmed)"
+        }
+      }
+    },
+    {
+      "id": "variant-d-odd",
+      "letter": "D",
+      "displayName": "Cameo",
+      "displayNameStatus": "approved",
+      "alternatives": [],
+      "description": "Playful collage, angled cards and noticeboard details give the cinema personality.",
+      "thumbnailSlotId": "hero",
+      "demoSite": {
+        "status": "published-display-only",
+        "nativeSiteId": 187,
+        "homepageUrl": "https://template-cameo-indy-consumer.netlify.app/",
+        "showcaseUrl": null,
+        "sectionShowcasePagesStatus": "deferred",
+        "verification": {
+          "checkedAt": "2026-10-26T12:28:15.334Z",
+          "desktop": "passed",
+          "phone": "passed",
+          "evidence": "evidence/demo-refresh/desktop-captures.json",
+          "publishedScreenings": 16,
+          "dates": [
+            "2026-10-26",
+            "2026-10-27",
+            "2026-10-28",
+            "2026-10-29"
+          ],
+          "ticketing": "display-only"
+        },
+        "preview": {
+          "image": "screenshots/demos/components/cameo-hero.jpg",
+          "width": 1521,
+          "height": 609,
+          "imageSha256": "82a540cc2755d7069cb6fb361fc532d14e6d379b49f49a4c7138eaddb6bd09c8",
+          "reviewedAt": "2026-10-26T12:28:15.334Z",
+          "sourceUrl": "https://template-cameo-indy-consumer.netlify.app/variant-d-odd/",
+          "method": "live-browser-section-clips",
+          "appearanceAltered": false
+        },
+        "palette": {
+          "accent": "#da8f48",
+          "background": "#fff4eb",
+          "dark": "#3d2531",
+          "header": "#432a36",
+          "primary": "#b84f3a",
+          "secondary": "#f2b7a0"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/cameo-page.jpg",
+          "width": 900,
+          "height": 2864,
+          "imageSha256": "510a423a3644dcddd7c762cc9f871caed48408870202ddfb81bc2a7d4c8a53d7",
+          "reviewedAt": "2026-12-02T16:30:00.000Z",
+          "capturedAt": "2026-12-02T16:30:00.000Z",
+          "sourceUrls": [
+            "https://template-cameo-indy-consumer.netlify.app/variant-d-odd/",
+            "https://template-cameo-indy-consumer.netlify.app/food-drink/",
+            "https://template-cameo-indy-consumer.netlify.app/membership/"
+          ],
+          "contents": [
+            "Homepage (header, Now Showing, explore section)",
+            "Food & Drink page",
+            "Membership page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once).",
+          "programme": "10 films on today's homepage (two screens, Nov 27 - Dec 31 programmed)"
+        }
+      }
+    },
+    {
+      "id": "variant-e-grid",
+      "letter": "E",
+      "displayName": "Metropolis",
+      "displayNameStatus": "approved",
+      "alternatives": [],
+      "description": "Clean panels and organized cards keep films, tickets and practical information easy to find.",
+      "thumbnailSlotId": "hero",
+      "demoSite": {
+        "status": "published-display-only",
+        "nativeSiteId": 188,
+        "homepageUrl": "https://template-metropolis-indy-consumer.netlify.app/",
+        "showcaseUrl": null,
+        "sectionShowcasePagesStatus": "deferred",
+        "verification": {
+          "checkedAt": "2026-10-26T12:28:15.334Z",
+          "desktop": "passed",
+          "phone": "passed",
+          "evidence": "evidence/demo-refresh/desktop-captures.json",
+          "publishedScreenings": 16,
+          "dates": [
+            "2026-10-26",
+            "2026-10-27",
+            "2026-10-28",
+            "2026-10-29"
+          ],
+          "ticketing": "display-only"
+        },
+        "preview": {
+          "image": "screenshots/demos/components/metropolis-hero.jpg",
+          "width": 1521,
+          "height": 619,
+          "imageSha256": "a65b40f067aa99cff6b12ed019f2d8307f195678255ebb3865753b877a245fd1",
+          "reviewedAt": "2026-10-26T12:28:15.334Z",
+          "sourceUrl": "https://template-metropolis-indy-consumer.netlify.app/variant-e-grid/",
+          "method": "live-browser-section-clips",
+          "appearanceAltered": false
+        },
+        "palette": {
+          "accent": "#d9ac54",
+          "background": "#f1f5fa",
+          "dark": "#152f4a",
+          "header": "#102e4c",
+          "primary": "#235d98",
+          "secondary": "#b0cde9"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/metropolis-page.jpg",
+          "width": 900,
+          "height": 2787,
+          "imageSha256": "f705bfcb04430ac5c6103df6e96fd7fad27895dfc932b2d5cfa80f45c598feee",
+          "reviewedAt": "2026-12-02T16:30:00.000Z",
+          "capturedAt": "2026-12-02T16:30:00.000Z",
+          "sourceUrls": [
+            "https://template-metropolis-indy-consumer.netlify.app/variant-e-grid/",
+            "https://template-metropolis-indy-consumer.netlify.app/food-drink/",
+            "https://template-metropolis-indy-consumer.netlify.app/membership/"
+          ],
+          "contents": [
+            "Homepage (header, Now Showing, explore section)",
+            "Food & Drink page",
+            "Membership page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once).",
+          "programme": "10 films on today's homepage (two screens, Nov 27 - Dec 31 programmed)"
+        }
+      }
+    },
+    {
+      "id": "variant-f-concrete",
+      "letter": "F",
+      "displayName": "Encore",
+      "displayNameStatus": "approved",
+      "alternatives": [],
+      "description": "Bold typography and direct layouts create a confident, industrial character.",
+      "thumbnailSlotId": "hero",
+      "demoSite": {
+        "status": "published-display-only",
+        "nativeSiteId": 191,
+        "homepageUrl": "https://template-encore-indy-consumer.netlify.app/",
+        "showcaseUrl": null,
+        "sectionShowcasePagesStatus": "deferred",
+        "verification": {
+          "checkedAt": "2026-10-26T12:28:15.334Z",
+          "desktop": "passed",
+          "phone": "passed",
+          "evidence": "evidence/demo-refresh/desktop-captures.json",
+          "publishedScreenings": 16,
+          "dates": [
+            "2026-10-26",
+            "2026-10-27",
+            "2026-10-28",
+            "2026-10-29"
+          ],
+          "ticketing": "display-only"
+        },
+        "preview": {
+          "image": "screenshots/demos/components/encore-hero.jpg",
+          "width": 1281,
+          "height": 450,
+          "imageSha256": "45f8aa787b02db106002a5d17326068acc3d042686168041ec4471e8e50ec350",
+          "reviewedAt": "2026-10-26T12:28:15.334Z",
+          "sourceUrl": "https://template-encore-indy-consumer.netlify.app/variant-f-concrete/",
+          "method": "live-browser-section-clips",
+          "appearanceAltered": false
+        },
+        "palette": {
+          "accent": "#b9a576",
+          "background": "#f5f2e9",
+          "dark": "#27282e",
+          "header": "#202126",
+          "primary": "#55565c",
+          "secondary": "#d0c9ba"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/encore-page.jpg",
+          "width": 900,
+          "height": 2154,
+          "imageSha256": "32638fd18d128b4f26bdfd852366cd15870b757fc47230c361b5b7c0570893f5",
+          "reviewedAt": "2026-12-02T16:30:00.000Z",
+          "capturedAt": "2026-12-02T16:30:00.000Z",
+          "sourceUrls": [
+            "https://template-encore-indy-consumer.netlify.app/variant-f-concrete/",
+            "https://template-encore-indy-consumer.netlify.app/food-drink/",
+            "https://template-encore-indy-consumer.netlify.app/membership/"
+          ],
+          "contents": [
+            "Homepage (header, Now Showing, explore section)",
+            "Food & Drink page",
+            "Membership page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once).",
+          "programme": "10 films on today's homepage (two screens, Nov 27 - Dec 31 programmed)"
+        }
+      }
+    },
+    {
+      "id": "variant-g-cut",
+      "letter": "G",
+      "displayName": "Splice",
+      "displayNameStatus": "approved",
+      "alternatives": [],
+      "description": "Oversized headlines and dramatic angles turn each section into a film poster.",
+      "thumbnailSlotId": "hero",
+      "demoSite": {
+        "status": "published-display-only",
+        "nativeSiteId": 189,
+        "homepageUrl": "https://template-splice-indy-consumer.netlify.app/",
+        "showcaseUrl": null,
+        "sectionShowcasePagesStatus": "deferred",
+        "verification": {
+          "checkedAt": "2026-10-26T12:28:15.334Z",
+          "desktop": "passed",
+          "phone": "passed",
+          "evidence": "evidence/demo-refresh/desktop-captures.json",
+          "publishedScreenings": 16,
+          "dates": [
+            "2026-10-26",
+            "2026-10-27",
+            "2026-10-28",
+            "2026-10-29"
+          ],
+          "ticketing": "display-only"
+        },
+        "preview": {
+          "image": "screenshots/demos/components/splice-hero.jpg",
+          "width": 1521,
+          "height": 609,
+          "imageSha256": "4a48ff51c06172f66846658ca32e749414635b784b619868329311ff97330cc9",
+          "reviewedAt": "2026-10-26T12:28:15.334Z",
+          "sourceUrl": "https://template-splice-indy-consumer.netlify.app/variant-g-cut/",
+          "method": "live-browser-section-clips",
+          "appearanceAltered": false
+        },
+        "palette": {
+          "accent": "#d6a5cf",
+          "background": "#f7f1fb",
+          "dark": "#302240",
+          "header": "#28203d",
+          "primary": "#704cb0",
+          "secondary": "#d4b7ef"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/splice-page.jpg",
+          "width": 900,
+          "height": 2349,
+          "imageSha256": "66bb549b265572c1447c1046a362cd087b7aa57f29988ffee6002a58df0f84c0",
+          "reviewedAt": "2026-12-02T16:30:00.000Z",
+          "capturedAt": "2026-12-02T16:30:00.000Z",
+          "sourceUrls": [
+            "https://template-splice-indy-consumer.netlify.app/variant-g-cut/",
+            "https://template-splice-indy-consumer.netlify.app/food-drink/",
+            "https://template-splice-indy-consumer.netlify.app/membership/"
+          ],
+          "contents": [
+            "Homepage (header, Now Showing, explore section)",
+            "Food & Drink page",
+            "Membership page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once).",
+          "programme": "10 films on today's homepage (two screens, Nov 27 - Dec 31 programmed)"
+        }
+      }
+    },
+    {
+      "id": "variant-h-storybook",
+      "letter": "H",
+      "displayName": "Prologue",
+      "displayNameStatus": "approved",
+      "alternatives": [],
+      "description": "Framed panels and elegant lettering recall classic cinema title cards.",
+      "thumbnailSlotId": "hero",
+      "demoSite": {
+        "status": "published-display-only",
+        "nativeSiteId": 190,
+        "homepageUrl": "https://template-prologue-indy-consumer.netlify.app/",
+        "showcaseUrl": null,
+        "sectionShowcasePagesStatus": "deferred",
+        "verification": {
+          "checkedAt": "2026-10-26T12:28:15.334Z",
+          "desktop": "passed",
+          "phone": "passed",
+          "evidence": "evidence/demo-refresh/desktop-captures.json",
+          "publishedScreenings": 16,
+          "dates": [
+            "2026-10-26",
+            "2026-10-27",
+            "2026-10-28",
+            "2026-10-29"
+          ],
+          "ticketing": "display-only"
+        },
+        "preview": {
+          "image": "screenshots/demos/components/prologue-hero.jpg",
+          "width": 1521,
+          "height": 609,
+          "imageSha256": "16d88c0b2beb3a0d37347077ca87ecd7bec29bf7b9a1a87895e1005a1c729d1a",
+          "reviewedAt": "2026-10-26T12:28:15.334Z",
+          "sourceUrl": "https://template-prologue-indy-consumer.netlify.app/variant-h-storybook/",
+          "method": "live-browser-section-clips",
+          "appearanceAltered": false
+        },
+        "palette": {
+          "accent": "#c0a066",
+          "background": "#f6f4e9",
+          "dark": "#263d30",
+          "header": "#1e342a",
+          "primary": "#35674c",
+          "secondary": "#bccfad"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/prologue-page.jpg",
+          "width": 900,
+          "height": 2383,
+          "imageSha256": "d9148297f12fb579de6c6babda8bbcd3413d8dc20526e91b56e01c16c2572b01",
+          "reviewedAt": "2026-12-02T16:30:00.000Z",
+          "capturedAt": "2026-12-02T16:30:00.000Z",
+          "sourceUrls": [
+            "https://template-prologue-indy-consumer.netlify.app/variant-h-storybook/",
+            "https://template-prologue-indy-consumer.netlify.app/food-drink/",
+            "https://template-prologue-indy-consumer.netlify.app/membership/"
+          ],
+          "contents": [
+            "Homepage (header, Now Showing, explore section)",
+            "Food & Drink page",
+            "Membership page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once).",
+          "programme": "10 films on today's homepage (two screens, Nov 27 - Dec 31 programmed)"
+        }
+      }
+    },
+    {
+      "id": "variant-i-ma",
+      "letter": "I",
+      "displayName": "Pause",
+      "displayNameStatus": "approved",
+      "alternatives": [],
+      "description": "Quiet imagery and wide margins give each film room to breathe.",
+      "thumbnailSlotId": "hero",
+      "demoSite": {
+        "status": "published-display-only",
+        "nativeSiteId": 192,
+        "homepageUrl": "https://template-pause-indy-consumer.netlify.app/",
+        "showcaseUrl": null,
+        "sectionShowcasePagesStatus": "deferred",
+        "verification": {
+          "checkedAt": "2026-10-26T12:28:15.334Z",
+          "desktop": "passed",
+          "phone": "passed",
+          "evidence": "evidence/demo-refresh/desktop-captures.json",
+          "publishedScreenings": 16,
+          "dates": [
+            "2026-10-26",
+            "2026-10-27",
+            "2026-10-28",
+            "2026-10-29"
+          ],
+          "ticketing": "display-only"
+        },
+        "preview": {
+          "image": "screenshots/demos/components/pause-hero.jpg",
+          "width": 1521,
+          "height": 609,
+          "imageSha256": "2e371e73ee44ed4471a599c43f58acc413463e55b1b6527ec199498082044fac",
+          "reviewedAt": "2026-10-26T12:28:15.334Z",
+          "sourceUrl": "https://template-pause-indy-consumer.netlify.app/variant-i-ma/",
+          "method": "live-browser-section-clips",
+          "appearanceAltered": false
+        },
+        "palette": {
+          "accent": "#a7b9b3",
+          "background": "#f2f6f6",
+          "dark": "#2e4149",
+          "header": "#253740",
+          "primary": "#526d7a",
+          "secondary": "#ccd8db"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/pause-page.jpg",
+          "width": 900,
+          "height": 2605,
+          "imageSha256": "10784b5b9eb44074483516973b53fef31cb0d53dcfd885bae79b5218b4f27155",
+          "reviewedAt": "2026-12-02T16:30:00.000Z",
+          "capturedAt": "2026-12-02T16:30:00.000Z",
+          "sourceUrls": [
+            "https://template-pause-indy-consumer.netlify.app/variant-i-ma/",
+            "https://template-pause-indy-consumer.netlify.app/food-drink/",
+            "https://template-pause-indy-consumer.netlify.app/membership/"
+          ],
+          "contents": [
+            "Homepage (header, Now Showing, explore section)",
+            "Food & Drink page",
+            "Membership page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once; repeated fixed elements removed when stitching (Encore side rail extended down the page, Encore sticky menu shown once).",
+          "programme": "10 films on today's homepage (two screens, Nov 27 - Dec 31 programmed)"
+        }
+      }
+    },
+    {
+      "id": "resonant",
+      "letter": "J",
+      "displayName": "Resonant",
+      "displayNameStatus": "approved",
+      "alternatives": [],
+      "description": "A starry night-out look with neon purple and aqua accents, art-deco headlines and a rewards programme up front.",
+      "catalogStatus": "hub-only (no section-by-section options in the build picker)",
+      "demoSite": {
+        "status": "published-display-only",
+        "nativeSite": {
+          "region": "US-BETA",
+          "circuit": "MALLORY TEMPLATES",
+          "circuitId": 102,
+          "site": "Resonant"
+        },
+        "homepageUrl": "https://resonant-indy-consumer.netlify.app/",
+        "showcaseUrl": null,
+        "verification": {
+          "checkedAt": "2026-12-02T17:00:00.000Z",
+          "desktop": "passed",
+          "phone": "passed",
+          "ticketing": "display-only",
+          "programme": "6 films x 4 times a day on 10 screens, Nov 27 - Dec 31 2026"
+        },
+        "pagePreview": {
+          "image": "screenshots/demos/resonant-page.jpg",
+          "width": 900,
+          "height": 3370,
+          "imageSha256": "af6d6c3993831b694895592251fcdab6635cce849f994c09b69d8c38e83c3261",
+          "reviewedAt": "2026-12-02T17:00:00.000Z",
+          "capturedAt": "2026-12-02T17:00:00.000Z",
+          "sourceUrls": [
+            "https://resonant-indy-consumer.netlify.app/",
+            "https://resonant-indy-consumer.netlify.app/now-playing/",
+            "https://resonant-indy-consumer.netlify.app/rewards/"
+          ],
+          "contents": [
+            "Homepage",
+            "Now Playing page (showtimes)",
+            "Rewards page",
+            "Footer"
+          ],
+          "viewport": "1536 CSS px wide desktop",
+          "method": "live-browser-stitched-pages",
+          "appearanceAltered": false,
+          "captureNotes": "Fixed header unpinned so it appears once. This design has no Food & Drink or Membership page, so Now Playing and Rewards are shown instead."
+        }
+      }
+    }
+  ]
+}
