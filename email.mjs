@@ -1,6 +1,6 @@
-// Sends a finished build brief to Adam through the Google Apps Script web app in apps-script/Code.gs.
+// Sends a finished build brief to the Activation team (adamjroder@gmail.com) through the Google Apps Script web app in apps-script/Code.gs.
 // The script keeps the real one-email-per-config limit; the browser copy below only avoids pointless repeat requests.
-export const SEND_ENDPOINT = '';
+export const SEND_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxC9lu_BQtuAtYGhcSuEni8VSugSXkUa6PwVJ-i7cwFH-D2gJfxk8arSVCyDytN3RVv/exec';
 const SENT_KEY = 'fd-picker-sent-configs';
 
 // Same rules as configFingerprint() in apps-script/Code.gs: only the choices count, not timestamps.

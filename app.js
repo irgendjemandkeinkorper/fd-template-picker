@@ -4,7 +4,7 @@ import { GUIDE_STEPS, createWorkflow } from './workflow.mjs?v=fonts-1';
 import { HUB_DATA_URL, renderTemplateHub } from './hub.mjs';
 import { renderDocumentation } from './documentation.mjs?v=guides-2';
 import { designName } from './names.mjs';
-import { SEND_ENDPOINT, configFingerprint, sendBrief, wasSent, markSent } from './email.mjs?v=email-1';
+import { SEND_ENDPOINT, configFingerprint, sendBrief, wasSent, markSent } from './email.mjs?v=email-2';
 import { FONT_OPTIONS, TYPOGRAPHY_ROLES, typographyForState, typographyKey, normalizeTypography, TYPE_NOTE } from './typography.mjs?v=fonts-1';
 
 const STORAGE_KEY = 'fd-template-picker:guided-selection:v1';
