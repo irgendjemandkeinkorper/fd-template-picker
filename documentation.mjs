@@ -20,8 +20,13 @@ export function renderDocumentation() {
   const section = node('section', 'template-hub documentation');
   const heading = node('h1', '', 'Template documentation');
   heading.id = 'documentationTitle'; heading.tabIndex = -1;
-  section.append(node('p', 'eyebrow', 'For your website team'), heading,
-    node('p', 'documentation-intro', 'Choose a design for editing instructions, color mappings and answers to common support questions.'));
+  section.append(node('p', 'eyebrow', 'For the Activation team'), heading,
+    node('p', 'documentation-intro', 'Step-by-step instructions for updating the template sites in INDY. Read Start here first, then the guide for the template you are working on.'));
+  const start = node('article', 'documentation-card documentation-card--start');
+  const startLink = node('a', 'button button--primary', 'Read Start here');
+  startLink.href = 'support/start-here.html';
+  start.append(node('h2', '', 'Start here'), node('p', '', 'For everyone on the Activation team: finding the right site, films and showtimes, menus, colours, publishing safely and what never to click.'), startLink);
+  section.append(start);
   const grid = node('div', 'documentation-grid');
   for (const guide of SUPPORT_GUIDES) {
     const card = node('article', `documentation-card documentation-card--${guide.id}`);
@@ -30,6 +35,6 @@ export function renderDocumentation() {
     card.append(node('h2', '', guide.name), node('p', '', guide.description), link);
     grid.append(card);
   }
-  section.append(grid, node('p', 'documentation-note', 'Guides cover the nine current demo sites and include exact Admin locations, saved color repairs and known limitations. Last reviewed October 26, 2026.'));
+  section.append(grid, node('p', 'documentation-note', 'Each guide lists the exact pages, sections and IDs for its demo site, read from live INDY on December 3, 2026.'));
   return section;
 }

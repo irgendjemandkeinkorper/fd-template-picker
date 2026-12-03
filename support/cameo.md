@@ -1,147 +1,123 @@
-> Published support guide. Raw maintainer audit records are retained separately. Reviewed October 26, 2026.
+# Cameo: how to update this template
 
-# Cameo — support guide
+A hand-made scrapbook: paper collage, postcards, tape, and slightly tilted cards.
 
-**Target:** US-BETA → INDY Demo → **Cameo, Site 187**<br>
-**Public demo:** [Cameo](https://template-cameo-indy-consumer.netlify.app/)<br>
-**Owner:** Website Support owns approved copy/links; the template maintainer owns paper/rotation/CSS treatment; programming and commerce owners maintain actual screenings, products and benefits.<br>
-**Evidence checkpoint:** 26 October 2026. This guide covers the current standalone Site.
+**Site:** US-BETA → INDY Demo → Cameo (site 187) · **Picker card:** D · **Live site:** [template-cameo-indy-consumer.netlify.app](https://template-cameo-indy-consumer.netlify.app/)
 
-
-**Color cleanup: scoped repairs verified.** Cameo keeps its approved coral/cream palette. The Theme fixes were saved and reopened, then checked on desktop and at 390px. Only the specific repairs and recorded states below are accepted; this is not full accessibility or launch certification.
-
+> **Checked against live INDY on 3 December 2026.** New to the templates? Read [Start here](start-here.html) first. It explains publishing, colours, films and what never to click. This page only covers what's specific to Cameo.
 
 ## Quick fixes
 
-- **Why is a food price cut off by its sticker?** Keep the full amount and have the card geometry checked; shortening the price is not a fix. [Sticker-sheet menu](#sticker-sheet-menu-and-price-labels).
-- **Where do I change private-party wording?** Edit the six-note Custom noticeboard. [Private-hire noticeboard](#noticeboard-private-hire).
-- **How do the three membership colors and filled stamps work?** Card order controls the paper tints; only earned stamps are filled. [Loyalty card and tiers](#loyalty-card-and-tier-copy).
-- **Where do I change the address or postcard form?** The venue card and native form have separate editors. [Visit and contact](#hand-drawn-visit-card-postcard-form-and-editorial-events).
-- **Why do Today and NR have different text colors?** Their dark and peach surfaces require different ink. [Verified label pairs](#saved-color-repairs-and-current-check).
+- **The loyalty card only shows three stamps.** That's deliberate: three earned stamps and seven empty slots. Don't type extra characters to "fill" it.
+- **Food items without a photo look odd.** The pinboard design expects a photo on every item. Add one to the item in Concessions.
+- **A film or showtime is missing.** Films come from the programme, not the page. See [Films and showtimes](start-here.html#films-and-showtimes).
+- **A menu price is wrong.** Change the item in Concessions; the Cameo menu updates by itself. See [Food and drink menus](start-here.html#food-and-drink-menus).
+- **I saved but the live site hasn't changed.** Publish the page from its row in the Pages list. See [Publish your change](start-here.html#publish-your-change).
 
-## Match the current Page and Type
+## Pages at a glance
 
-Cameo keeps a playful paper/sticker treatment around the same cinema information as the other demos. Its current opener is native **Showtimes**. The old collage carousel and supporting quote are not the active hero. Private Hire and Membership are now **Custom** Sections on this Site; older Rich Text instructions do not identify the current editor.
+Search the **Pages** list for the list ID, then open the section by its name. The section ID shown is the one you'll see in the editor.
 
-1. Select **US-BETA → INDY Demo → Cameo** and confirm Site **187**.
-2. Open **Settings → Website And Marketing → Pages** and match the row’s published ID, Title and slug below.
-3. Choose **Edit** and check the separate editable Page ID in the heading.
-4. Match the named Section’s Type before editing. Keep internal Names, slugs and wrapper classes stable; they connect the current styles to the content.
+| Page (menu name) | Live address | Page ID (list / edit) | Section to edit: name, type, ID |
+| --- | --- | --- | --- |
+| Home | [/](https://template-cameo-indy-consumer.netlify.app/) | 6286 / 6329 | Showtimes Hero, Showtimes, **26406**<br>Cameo - Explore the Cinema, Custom, **26407** |
+| Films | [/movie-lineup/](https://template-cameo-indy-consumer.netlify.app/movie-lineup/) | 6260 / 6303 | Cameo - Films Introduction, Custom, **26339**<br>Movies - Explore Lineup, Explore Movies, **26340**<br>Movies - All Showtimes, Showtimes, **26341** |
+| Menu & Bar | [/food-drink/](https://template-cameo-indy-consumer.netlify.app/food-drink/) | 6259 / 6302 | Food D - Sticker Sheet, Concessions Menu, **26338** |
+| Membership | [/membership/](https://template-cameo-indy-consumer.netlify.app/membership/) | 6263 / 6306 | Membership D - Loyalty Card, Custom, **26349** |
+| Private Events | [/private-hire/](https://template-cameo-indy-consumer.netlify.app/private-hire/) | 6265 / 6308 | Events D - Noticeboard, Custom, **26353** |
+| Events & Late Nights | [/events-late-nights/](https://template-cameo-indy-consumer.netlify.app/events-late-nights/) | 6264 / 6307 | Cameo - Events Programme, Custom, **26351** |
+| Visit | [/visit/](https://template-cameo-indy-consumer.netlify.app/visit/) | 6256 / 6299 | Find Us D - Hand-drawn Map, Custom, **26331**<br>Contact D - Postcard, Generic Form, **26332** |
 
-| Page / retained Admin Title | Route | Published Page | Editable Page | Exact saved Page CSS |
-| --- | --- | ---: | ---: | --- |
-| Home / `Variant D Odd` | `/` → `/variant-d-odd/` | 6286 | 6329 | Home (maintainer record) |
-| `Movie Lineup` | `/movie-lineup/` | 6260 | 6303 | Films (maintainer record) |
-| `Food Drink` | `/food-drink/` | 6259 | 6302 | Food (maintainer record) |
-| `Private Hire` | `/private-hire/` | 6265 | 6308 | Private hire (maintainer record) |
-| `Membership` | `/membership/` | 6263 | 6306 | Membership (maintainer record) |
-| `Visit` | `/visit/` | 6256 | 6299 | Visit (maintainer record) |
-| `Events Late Nights` | `/events-late-nights/` | 6264 | 6307 | Events (maintainer record) |
+Two more pages, **Lobby Riot** and **Projectionist's Programme**, are linked from the footer only. The page names in the Pages list differ from the menu names: "Food Drink", "Private Hire", "Events Late Nights", and the homepage is listed under an old variant name. Every other page in the list is an older draft. Leave those alone.
 
-The final native readback (maintainer record) records all seven saved Pages with no pending publication indicator. It does not export every interior Custom block field. The public map (maintainer record) independently identifies the rendered Sections.
+## Home: Now Showing
 
-| Page | Exact internal Name | Current Type | Editable Section | Published Section |
-| --- | --- | --- | ---: | ---: |
-| Home | `Showtimes Hero` | Showtimes | 26406 | 26248 |
-| Home | `Cameo - Explore the Cinema` | Custom | 26407 | 26249 |
-| Films | `Cameo - Films Introduction` | Custom | 26339 | 26181 |
-| Films | `Movies - Explore Lineup` | Explore Movies | 26340 | 26182 |
-| Films | `Movies - All Showtimes` | Showtimes | 26341 | 26183 |
-| Food | `Food D - Sticker Sheet` | Concessions Menu | 26338 | 26180 |
-| Private hire | `Events D - Noticeboard` | **Custom** | 26353 | 26195 |
-| Membership | `Membership D - Loyalty Card` | **Custom** | 26349 | 26191 |
-| Visit | `Find Us D - Hand-drawn Map` | Custom | 26331 | 26173 |
-| Visit | `Contact D - Postcard` | Generic Form | 26332 | 26174 |
-| Events | `Cameo - Events Programme` | Custom | 26351 | 26193 |
+**Admit-one ticket stubs.** Each film is a paper ticket stub with its times printed on it, two across. On phones the stubs slim down and the times move under the title.
 
-## Edit Cameo’s sections
+This section is the built-in **Showtimes** widget, so it fills itself with the films and times programmed for the chosen day. You never type films into it. To change films or times, change the programme (see [Films and showtimes](start-here.html#films-and-showtimes)).
 
-### Global links and the short homepage
+**Settings the design depends on** (Showtimes Hero, section 26406): Grid display, Block view, **Dark Mode on** (gives the plum backdrop and light headings). Don't change these, or the layout will fall back to INDY's default look.
 
-Use **Navigations** for the seven local header destinations and their order. Use **Theme & Style** for the paper-band header and menu lettering. Keep links to Home, Films, Food, Private Events, Membership, Visit and Events on Cameo’s own host.
+Under the films, **Cameo - Explore the Cinema** (Custom, section 26407) is a short set of cards that link to the Menu & Bar, Private Events, Membership and Visit pages. To change a card's wording, edit the text inside that block (see [Edit text in a Custom block](start-here.html#edit-text-in-a-custom-block)). Changing a card here doesn't change the page it links to.
 
-Custom **26407** owns “A little more cinema.” and the four feature teasers. Preserve `fdp-home-links--cameo` and the full card/number/CTA structure. The four detailed sections live on separate Pages; update their content there. Keep the smaller Films/Events links local. A longer card title must still fit the paper card at 390px without colliding with neighboring decoration.
+## Films page
 
-### Native Showtimes opening and Films
+The Films page (/movie-lineup/) has three sections: a short **introduction** (Custom, 26339), **Explore Movies** (26340), which lists the films, and **All Showtimes** (26341). Edit the introduction's words in the Custom block. The other two fill themselves from the programme.
 
-Edit native Showtimes **26406** for its layout/filter controls and keep `fdp-showtimes-hero`. Actual movie artwork, synopsis and sessions come from native programming records. The hidden collage carousel cannot change this opener.
+If a film appears in one list but not the other, compare the two widgets' filters and dates; they're set separately.
 
-The Films introduction is Custom **26339**. Explore Movies **26340** controls discovery/search presentation; Showtimes **26341** controls session presentation. If content is missing, compare filters, dates, published showing data and movie/channel visibility. A movie record alone does not create a session. The retained demo schedule can expire, and ticket selection intentionally remains disabled.
+## Menu & Bar
 
-### Sticker-sheet menu and price labels
+**Polaroid pinboard.** Each item is a polaroid photo pinned to a board, so item photos matter.
 
-Open Concessions Menu **26338** for heading, channel/category filters and native layout controls. Edit real concession Item/Category records for names, photos, descriptions, variations and prices. Sticker styling is an overlay on native product cards, not a second hand-maintained menu.
+The menu is the built-in **Concessions Menu** widget (section 26338). Items, prices, descriptions and photos all come from **Concessions**, so edit the item there.
 
-After changing an amount, inspect the entire currency string and product name on desktop and phone. A rotated sticker must remain inside the card’s clipping area. Do not shorten a real price or hide a description to make a broken sticker fit. If it clips, give the template maintainer the full card screenshot, amount, product, viewport and current widget settings. Product eligibility and missing images require data/channel checks before styling changes.
+**Settings the design depends on:** Grid view, photos on, descriptions on, category filters on the left. Keep these as they are.
 
-### Noticeboard private hire
+## Membership
 
-Open Custom **26353** for “Things we will happily let you do in here”. Its six notes cover birthday celebrations, private screenings, late-night hire, company events, school screenings and an open enquiry. Each visible note has a headline, supporting line and enquiry destination.
+**Luggage-tag tiers.** The three tiers hang like luggage tags under a loyalty card. Restyled with CSS only. The tag colours follow their order (first, second, third), so reordering tiers changes their colours.
 
-Edit the wording/URL while retaining the note wrappers and paper/rotation classes. The angle and tape are a preset, not a demonstrated native rotation control. Do not replace this Custom Section using old Rich Text instructions. The Events Programme is a separate editorial cinema page, not the private-hire noticeboard.
+The tiers (Regular; Regular, but more; and Practically staff, plus a ten-stamp loyalty card) are hand-written in a **Custom** block (section 26349). To change a name, price or benefit:
 
-### Loyalty card and tier copy
+1. Open page 6263 (edit 6306), then the section **Membership D - Loyalty Card**.
+2. Open the code view (`</>`) and copy all the HTML somewhere safe first.
+3. Change only the words between the tags. Change a tier's name, price, benefits and link together so they still match.
+4. Save the code window, save the section, close the editors and publish the page.
 
-Open Custom **26349** for the “Ten stamps…” heading, loyalty-card copy, stamp row and three tiers: Regular; Regular, but more; Practically staff. Update each tier’s name, price, benefit list and `/visit/#contact` link together. Printed benefits do not configure native Membership Types or activate rewards.
+**Keep these class names:** `od-club`, `od-club__card`, `od-club__stamps`, `od-club__tiers`, `od-club__tier`, `od-tilt`.
 
-Preserve `.od-club`, `.od-club__card`, `.od-club__stamps`, `.od-club__tiers`, `.od-club__tier`, `.od-tilt` and the CTA classes. Keep the difference between earned stamp spans and unearned slots. Do not type extra X characters to imitate a completed card.
+The prices and benefits here are display text. Editing them doesn't create membership products or change what customers can buy.
 
-**The current tier colors follow card order.** The public membership check (maintainer record) confirms that all three cards use `.od-club__tier.od-tilt`, without `fd-tier-primary`, `fd-tier-secondary` or `fd-tier-dark`. The saved Membership Page CSS supplies their Admin-controlled paper tints: the first card uses Background mixed with white (`--v-white`); the second uses Accent mixed with Background (`--v-scrap`, through the later `--v-pop` binding); the third uses 7% Dark mixed with Background (`--v-scrap-2`). All three use Dark ink. The `fd-tier-*` rules are dormant on this output; do not add those classes just to match older instructions. Reordering or adding cards changes which positional rule applies and needs a layout/color check.
+## Private Events
 
-The same public check records **three earned stamps in Dark and seven transparent unearned slots**. This is intentional, not seven missing glyphs. The current rendered binding is verified; this check did not freshly export the interior body from native editor26349.
+**Events D - Noticeboard** (Custom, section 26353). "Things we will happily let you do in here": six pinned notes (birthdays, private screenings, late-night hire, company events, school screenings, an open enquiry), each with a headline, a line of detail and an enquiry link.
 
-### Hand-drawn visit card, postcard form and editorial events
+Edit the words and links in the same way as membership. Enquiry links should keep pointing at the Visit page's contact form (`/visit/#contact`).
 
-Edit Custom **26331** for the fictional demo address, map and practical visitor information. Change the map link/embed along with a real address. A third-party map error is independent of whether the local address or contact form exists.
+## Events & Late Nights
 
-Edit Generic Form **26332** for “Dear Cameo,”, its introduction and required Full Width Name/Text, Email/Email and What you have in mind/Notes fields. Keep the native form rather than drawing form lines in Custom HTML. Notification recipients/delivery and submission confirmation need a separate authorized configuration/test.
+**Cameo - Events Programme** (Custom, section 26351) holds the editorial cards (Classic favourites, Family screenings, Late nights) that link to the Films page. They're words and links only: they don't schedule anything, and they're separate from Private Events.
 
-Edit Custom **26351** for “Something worth going out for”, Classic favourites, Family screenings and Late nights. The cards point to `/movie-lineup/`. They do not create scheduled sessions or alter private-hire availability.
+## Visit and contact
 
-## Saved color repairs and current check
+**Find Us D - Hand-drawn Map** (Custom, section 26331) holds the address, map link and visitor information. The address is a made-up demo address, so replace the address and the map link together for a real cinema.
 
-The current saved Theme (maintainer record) retains the earlier styling and adds narrow label fixes: **Today uses Background text on Dark**, and the **NR/rating chip uses Dark text on Secondary**, including its inner label. These roles are protected from broader date/movie text rules; do not replace them with a universal button color.
+**Contact D - Postcard** (Generic Form, section 26332) is the contact form (its heading reads "Dear Cameo,"). Edit its heading, introduction and fields in the form section. It has three required, full-width fields: Name, Email and "What you have in mind". Where submissions are emailed is set in the form and hasn't been tested on this demo.
 
-The existing paper-tier order and earned/unearned stamp treatment remain intact; see [Loyalty card and tier copy](#loyalty-card-and-tier-copy). The repair does not add the dormant tier-role classes or replace Cameo’s coral/cream identity.
+## Colours
 
-The saved-fix journal (maintainer record) and current acceptance record (maintainer record) retain the readbacks and scoped public checks. Seven current 390px route scans found no enabled solid-text candidates and retained the approved six palette values. Image/gradient captions are tracked separately: preserve the native dark gradient and light captions, and recheck loaded artwork rather than recoloring from the distant Page background. These checks do not certify every interaction, future content or palette. Older general QA reports keep their separate open boundaries.
+Change these in **Theme & Style** (see [Change colours](start-here.html#change-colours)). This is what each role colours in the Cameo design:
 
-The earlier rollout Theme baseline (maintainer record) is retained for comparison; use the current saved Theme above when examining this repair.
-
-## Color, paper decoration and CSS ownership
-
-| Role | Preserved value | Cameo example / boundary |
+| Role | Current colour | What it colours in this design |
 | --- | --- | --- |
-| Primary | `#B84F3A` | Coral action edges/underlines and maintained action tints. |
-| Secondary | `#F2B7A0` | Soft peach highlights and supporting paper-card treatment. |
-| Header | `#432A36` | Navigation lettering on the light band; the band itself remains a paper surface. |
-| Accent | `#DA8F48` | Decorative rules, marker/number details and small paper accents. |
-| Dark | `#3D2531` | Main ink on cream and tinted surfaces, the three earned stamps, and the third tier’s faint paper tint. |
-| Background | `#FFF4EB` | Cream page/paper ground and light copy on designated dark panels. |
+| Primary | `#B84F3A` | Coral button edges, underlines and action tints |
+| Secondary | `#F2B7A0` | Soft peach highlights and paper-card fills |
+| Accent | `#DA8F48` | Rules, numbers and small paper details |
+| Dark | `#3D2531` | Main text, the earned loyalty stamps, and the third tier's faint tint |
+| Background | `#FFF4EB` | The cream page and paper, and light text on dark panels |
+| Header | `#432A36` | Navigation lettering (the band itself stays paper-coloured) |
 
-Preserve the recorded palette (maintainer record). Routine color changes belong in **Theme & Style**. Where the role is broken, repair the shared template binding once rather than inserting a client-specific hex patch. Small paper decorations and required text have different contrast needs; do not use decorative orange as universal body copy.
+Some buttons use a lighter tint of Primary with Dark text on purpose. After any colour change, check the homepage films, the menu and the membership page on a phone.
 
-The current saved Theme (maintainer record) owns global header/footer presentation, phone menu treatment, backdrop crop, phone hero containment and homepage color surfaces. The exact Page exports above own the named Section skins and supporting native fields. **Visit and Membership retain different saved CSS revisions from other supporting Pages**; do not replace them with a common proposal without a scoped comparison.
+## Fonts
 
-Native Section settings own visibility, devices/dates, width, margins and Classes. Interior Custom styles may remain dependencies; the seven-Page readback is not a complete export of all Section fields. For footer wording, use **Global Widgets → Footer → Full Width block → Display Items → Custom Text**, preserving `fdp-demo-footer--cameo`, its six local links and disclosure. Put maintained footer presentation in Theme; widget Gear CSS was observed not to load.
+Cameo uses Caveat (handwriting) and Playfair Display (headings), loaded from the `@import` line at the top of Theme & Style → Custom Styles (CSS). The design's CSS refers to these names directly, so changing fonts is a job for the template maintainer.
 
-## Diagnose common issues
+## Leave these alone
 
-| Symptom | Check and owner |
-| --- | --- |
-| Membership price disappears on a tilted card | Inspect the exact price node, its painted card surface and the saved Membership Page CSS. Keep the verified three-card tint order; adding dormant `fd-tier-*` classes is not the current repair path. |
-| Description overlaps the first form field | Check the actual published Visit Page revision and field-row geometry. A prior pending Page publication left older compiled CSS public even when the editor contained the correction. Do not repair it by deleting useful introduction text. |
-| Phone drawer text blends into the background | Preserve the native menu/link treatment and test all seven routes plus auth labels. Cameo’s tinted auth pair was intentionally left intact in the earlier auth-only batch because it was readable. |
-| Movie-detail action is dark on dark | Inspect the native movie-detail button and inner label; this is separate from the homepage caption. The saved Theme includes a scoped action-ink repair; recheck its current rendered state. |
-| Embedded map fails | Check the external embed/network response. Keep a usable address and external map link; do not change every local Page to repair a third-party response. |
-| Enquiry reaches Visit but not the anchor | Native routing was observed to drop the contact hash. Confirm the local destination, record the behavior and do not promise auto-focus. |
+- Keep **Dark Mode** on in the homepage Showtimes widget; without it the headings and dates turn dark on the plum backdrop.
+- Keep the three membership tiers in their current order.
+- **Section names.** The design's CSS is attached to each section, so renaming or replacing a section can drop its styling.
+- **Hidden sections** on these pages. They're older versions kept for reference; switching them on would add duplicate content.
+- **Class names in Custom blocks.** Change the words, not the `class="…"` attributes or wrapper elements.
 
-## Copying and final checks
+## For the template maintainer
 
-Cameo’s appearance depends on complete paper-card wrappers, class names and the associated Page/Section/Theme rules. Copying only text or pasting an HTML body does not establish portability. Duplicating a tilted tier must be tested in an authorized draft; role assignment, angle repetition, clipping and stamp state are not certified by this guide. Inspect whether a Custom Block is shared before editing it.
+The Activation team can skip this section.
 
-Cross-site Library transfer and one-section insertion are unverified for Cameo. An imported Page and an inserted Section are different outcomes. Resolve the intended synchronization policy and verify a genuine local unlink before independent edits; disabling Library Updates alone is not the same evidence, and Force Update can overwrite local work.
-
-Close an edit only after reopening saved fields, confirming the authorized Page’s publication and checking desktop plus 390px. Inspect every complete sticker price, every tilted tier/CTA, all noticeboard notes, native film controls/movie-detail actions, the full footer and form fields without submitting. Test the seven-link drawer and auth labels. Preserve evidence of clipping/contrast checks. Arbitrary palettes, new font-role application, transactional membership behavior, form delivery, real devices and full accessibility compliance remain separate work.
-
-**Current evidence:** native saved readback (maintainer record), published ID map (maintainer record), public QA report (maintainer record), repair journal (maintainer record), auth verification (maintainer record). The older public report retains its own pending presentation findings; the current scoped color acceptance above does not silently close unrelated tests.
+- Caveat and Playfair Display are in the Theme & Style `@import` line.
+- The ticket stubs were tested with 22 films: about 1,350px on desktop and 3,100px on a phone.
+- Design CSS lives in three places: Theme & Style → Custom Styles (site-wide), each page's Custom Styles, and each section's gear → Advanced Styling → Custom CSS. Section CSS is automatically prefixed with that section's live class, which uses a different ID from the admin section ID.
+- Custom-block section CSS is re-parsed when saved: comments are removed and any declaration using `var(...)` is dropped, so use literal colours there. Widget sections keep `var()`.
+- Publish with the page row's `published_with_changes` icon. Never use the top-bar publish icon or Trigger Site Deploy.

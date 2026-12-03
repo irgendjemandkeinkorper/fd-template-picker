@@ -1,165 +1,123 @@
-> Published support guide. Raw maintainer audit records are retained separately. Reviewed October 26, 2026.
+# Prologue: how to update this template
 
-# Prologue — support guide
+Ornate and literary: deep green, gilt frames, roman numerals and invitation-style cards.
 
-**Status: Current-site working guide; launch QA remains a separate decision.**
-**Target:** US-BETA → INDY Demo → Prologue · Site **190** · [Open demo](https://template-prologue-indy-consumer.netlify.app/)
-**Evidence checkpoint:** 26 October 2026. This guide describes this standalone destination, not authoring Site 170 or a ready-to-import Library package.
+**Site:** US-BETA → INDY Demo → Prologue (site 190) · **Picker card:** H · **Live site:** [template-prologue-indy-consumer.netlify.app](https://template-prologue-indy-consumer.netlify.app/)
 
-A storybook cinema presentation with serif display headings, framed invitations, fine double borders and soft color tints. The menu is a framed bill of fare; the contact form reads as a letter.
-
-
-**Color cleanup: scoped repairs verified.** Prologue keeps its approved forest palette. The Theme fixes were saved and reopened, then checked on desktop and at 390px. Only the specific repairs and recorded states below are accepted; this is not full accessibility or launch certification.
-
+> **Checked against live INDY on 3 December 2026.** New to the templates? Read [Start here](start-here.html) first. It explains publishing, colours, films and what never to click. This page only covers what's specific to Prologue.
 
 ## Quick fixes
 
-- **Why are menu photographs missing?** The framed bill of fare is intentionally text-only. [Menu & Bar](#menu-bar).
-- **How do I change private-event invitations?** Keep each complete invitation and its existing double-border structure. [Private Events](#private-events).
-- **Where do I change subscription wording and benefits?** Edit the Subscribers Invitation Custom block. [Membership](#membership).
-- **Why is the first contact field covering its introduction?** Keep the Visit-only spacing correction rather than copying another Page’s stylesheet. [Visit and contact](#visit-and-contact).
-- **Why do Today and NR use different ink?** Their dark and pale-green surfaces use separate protected pairs. [Verified label pairs](#saved-color-repairs-and-current-check).
+- **The contact form's first field covers the introduction.** The Visit page has its own small CSS fix for this (`margin:16px 0 0` on the form rows). If it's happening again, that page's Custom Styles were changed; ask the template maintainer.
+- **Food photos and descriptions don't show.** Both are switched off for the label design. Leave them off.
+- **A film or showtime is missing.** Films come from the programme, not the page. See [Films and showtimes](start-here.html#films-and-showtimes).
+- **A menu price is wrong.** Change the item in Concessions; the Prologue menu updates by itself. See [Food and drink menus](start-here.html#food-and-drink-menus).
+- **I saved but the live site hasn't changed.** Publish the page from its row in the Pages list. See [Publish your change](start-here.html#publish-your-change).
 
-## Use and ownership
+## Pages at a glance
 
-Use this guide for an assigned support editor changing this design’s existing demo copy, menu, programme, links or approved palette. The template maintainer owns CSS, structural changes and failed role bindings. The content owner supplies real prices, benefits, venue facts and enquiry recipients. New-site provisioning, checkout enablement, Library transfer and publishing beyond the assigned request are separate work.
+Search the **Pages** list for the list ID, then open the section by its name. The section ID shown is the one you'll see in the editor.
 
-Before editing, have the requested change, current target access, a before screenshot and the actual current field/body/CSS retained. Theme and navigation saves can affect every Page immediately; they do not have a Page draft state. Keep Pages as drafts unless the current request authorizes their release.
+| Page (menu name) | Live address | Page ID (list / edit) | Section to edit: name, type, ID |
+| --- | --- | --- | --- |
+| Home | [/](https://template-prologue-indy-consumer.netlify.app/) | 6548 / 6591 | Showtimes Hero, Showtimes, **28059**<br>Prologue - Explore the Cinema, Custom, **27389** |
+| Films | [/movie-lineup/](https://template-prologue-indy-consumer.netlify.app/movie-lineup/) | 6518 / 6561 | Prologue - Films Introduction, Custom, **27287**<br>Movies - Explore Lineup, Explore Movies, **27288**<br>Movies - All Showtimes, Showtimes, **27289** |
+| Menu & Bar | [/food-drink/](https://template-prologue-indy-consumer.netlify.app/food-drink/) | 6517 / 6560 | Food H - Framed Bill of Fare, Concessions Menu, **27286** |
+| Membership | [/membership/](https://template-prologue-indy-consumer.netlify.app/membership/) | 6521 / 6564 | Membership H - Subscribers Invitation, Custom, **27297** |
+| Private Events | [/private-hire/](https://template-prologue-indy-consumer.netlify.app/private-hire/) | 6523 / 6566 | Events H - Invitations, Custom, **27301** |
+| Events & Late Nights | [/events-late-nights/](https://template-prologue-indy-consumer.netlify.app/events-late-nights/) | 6522 / 6565 | Prologue - Events Programme, Custom, **27299** |
+| Visit | [/visit/](https://template-prologue-indy-consumer.netlify.app/visit/) | 6514 / 6557 | Prologue - Visit Information, Custom, **27279**<br>Contact H - The Letter, Generic Form, **27280** |
 
-## Find the correct Page and active Section
+Two more pages, **Lobby Riot** and **Projectionist's Programme**, are linked from the footer only. The page names in the Pages list differ from the menu names: "Food Drink", "Private Hire", "Events Late Nights", and the homepage is listed under an old variant name. Every other page in the list is an older draft. Leave those alone.
 
-The IDs below are retained native build reports and saved-CSS row audits, not a fresh browser read by this guide author. Do not promote unresolved public/field flags merely because a local CSS file exists. Hidden historical Home names remain incomplete where the native record says so.
+## Home: Now Showing
 
-Published Page IDs identify the inventory/live Page. Editable Page/Section IDs identify the normal editor. Do not infer one ID by adding an offset to another. Hidden inherited intro/news/original-home Sections remain retained; do not re-enable them to edit the active design.
+**Gilt plates.** A dark green panel with an ornamented Cinzel heading; each poster sits in a double gold frame numbered "Plate I, II, III…", with italic titles and gold-ruled times.
 
-| Page / route | Published Page | Editable Page | Active editable Sections (Name — Type — ID) |
-| --- | ---: | ---: | --- |
-| [Home](https://template-prologue-indy-consumer.netlify.app/) | 6548 | 6591 | `Showtimes Hero` — Showtimes — **28059**<br>`Prologue - Explore the Cinema` — Custom — **27389** |
-| [Films](https://template-prologue-indy-consumer.netlify.app/movie-lineup/) | 6518 | 6561 | `Prologue - Films Introduction` — Custom — **27287**<br>`Movies - Explore Lineup` — Explore Movies — **27288**<br>`Movies - All Showtimes` — Showtimes — **27289** |
-| [Menu & Bar](https://template-prologue-indy-consumer.netlify.app/food-drink/) | 6517 | 6560 | `Food H - Framed Bill of Fare` — Concessions Menu — **27286** |
-| [Private Events](https://template-prologue-indy-consumer.netlify.app/private-hire/) | 6523 | 6566 | `Events H - Invitations` — Custom — **27301** |
-| [Membership](https://template-prologue-indy-consumer.netlify.app/membership/) | 6521 | 6564 | `Membership H - Subscribers Invitation` — Custom — **27297** |
-| [Visit & Contact](https://template-prologue-indy-consumer.netlify.app/visit/) | 6514 | 6557 | `Prologue - Visit Information` — Custom — **27279**<br>`Contact H - The Letter` — Generic Form — **27280** |
-| [Events & Special Screenings](https://template-prologue-indy-consumer.netlify.app/events-late-nights/) | 6522 | 6565 | `Prologue - Events Programme` — Custom — **27299** |
+This section is the built-in **Showtimes** widget, so it fills itself with the films and times programmed for the chosen day. You never type films into it. To change films or times, change the programme (see [Films and showtimes](start-here.html#films-and-showtimes)).
 
-Home’s recorded path is `/variant-h-storybook/`; the site root opens its assigned Home. Public navigation should resolve locally to the seven routes above.
+**Settings the design depends on** (Showtimes Hero, section 28059): Grid display, Block view, Dark Mode off. Don't change these, or the layout will fall back to INDY's default look.
 
-## Edit by native owner
+Under the films, **Prologue - Explore the Cinema** (Custom, section 27389) is a short set of cards that link to the Menu & Bar, Private Events, Membership and Visit pages. To change a card's wording, edit the text inside that block (see [Edit text in a Custom block](start-here.html#edit-text-in-a-custom-block)). Changing a card here doesn't change the page it links to.
 
-### Navigation, Home and film listings
+## Films page
 
-1. Verify the three context selectors match **US-BETA / INDY Demo / Prologue**. Open **Settings → Website And Marketing → Pages**, then the exact inventory row above. Wait for its saved Title, slug and Section list to settle.
-2. Edit link labels/destinations in **Navigations**. This is site-global. Check the desktop links and all seven phone-menu links; changing a Page body does not repair a global destination.
-3. Keep `Showtimes Hero` first on Home and `Prologue - Explore the Cinema` as the compact local feature block. The original full food/member/contact stack is hidden because those components now have dedicated Pages. Edit teaser text/links inside its existing Custom wrapper; do not paste all detailed sections back onto Home.
-4. On Films, edit the Custom introduction separately from native **Explore Movies** and **Showtimes**. Programme titles, posters, dates and session times come from destination movie/showing data. A Page title or CSS edit does not add screenings. The demo is intentionally display-only; do not enable ticketing to fix a visual label.
+The Films page (/movie-lineup/) has three sections: a short **introduction** (Custom, 27287), **Explore Movies** (27288), which lists the films, and **All Showtimes** (27289). Edit the introduction's words in the Custom block. The other two fill themselves from the programme.
 
-### Menu & Bar
+If a film appears in one list but not the other, compare the two widgets' filters and dates; they're set separately.
 
-Keep `Food H - Framed Bill of Fare` as the native Concessions Menu with images off, descriptions off, category filters on at the Top, and an H2 heading. Edit products and prices in their local records. Its framed text menu is intentional; enabling images or switching filter position changes native structure, not merely decoration. Check long item names and price ranges against both frame edges at phone width.
+## Menu & Bar
 
-### Private Events
+**Apothecary labels.** Each item is an octagonal cream label with a gold border, numbered "No. 1, 2, 3…", with the price in oxblood.
 
-Edit `Events H - Invitations` as Custom content. Preserve `.sb-events`, `.sb-events__grid`, each complete `.sb-invite`, its kicker and decorative rule. The double border comes from CSS border/outline rules. Do not imitate it with extra nested tables or blank lines. Keep action links pointed to the local Visit enquiry route.
+The menu is the built-in **Concessions Menu** widget (section 27286). Items, prices, descriptions and photos all come from **Concessions**, so edit the item there.
 
-### Membership
+**Settings the design depends on:** Grid view, **photos off**, **descriptions off**, category filters along the top. Keep these as they are.
 
-Edit `Membership H - Subscribers Invitation` as Custom content, not its former Text Block. Preserve `.fdp-content`, `.fdp-invitation`, the kicker, benefits grid and action wrapper. Keep heading, sample price/interval and benefits consistent. Copying visible text alone leaves out the invitation styles and is not a reusable module.
+## Membership
 
-### Visit and contact
+**Bookplates.** A dark invitation panel with three cream "Ex Libris" bookplates; the middle one (Plus) is larger.
 
-Edit `Prologue - Visit Information` for the sample venue/practical cards. Edit `Contact H - The Letter` as the actual native Generic Form. Keep Name/Text, Email/Email and What you have in mind/Notes required and Full Width. Visit Page 6514 has its own saved CSS that sets the native field-row gutter to `margin:16px 0 0`; this prevents the first field covering the introduction and aligns its left edge. Retain this Visit-only stylesheet.
+The tiers (three plans, with Plus in the middle) are hand-written in a **Custom** block (section 27297). To change a name, price or benefit:
 
-For the native form, edit its own heading/description and field records. The retained required fields are Name (Text), Email (Email) and What you have in mind (Notes). Displayed email/telephone links are separate from Notify/Submission Email routing. Delivery has not been certified by visual QA; do not send a real enquiry as a presentation test without explicit scope.
+1. Open page 6521 (edit 6564), then the section **Membership H - Subscribers Invitation**.
+2. Open the code view (`</>`) and copy all the HTML somewhere safe first.
+3. Change only the words between the tags. Change a tier's name, price, benefits and link together so they still match.
+4. Save the code window, save the section, close the editors and publish the page.
 
-### Custom content and the footer
+**Keep these class names:** `fdp-content`, `fdp-invitation`, `fdp-kicker`, `fdp-grid`, `fdp-actions`, `fdp-action`.
 
-For a Custom Section, open its existing editor and **Edit Code** when needed. Retain the current body first. Change only the requested text/link nodes inside the maintained wrappers; do not paste generated consumer-page DOM, Vue/framework markup, a native form or another complete Page. Preserve the internal Section Name because its generated class is part of the saved CSS scope. Confirm the body survives a full Page close/reopen, not only the code-editor preview.
+The prices and benefits here are display text. Editing them doesn't create membership products or change what customers can buy.
 
-The site-wide footer is **Global Widgets → Footer → Full Width block → Display Items → Custom Text**. Its content contains the demo notice and six local links. Its presentation belongs to **Theme and Style → CSS**, not the individual Footer widget CSS field. Keep `.fdp-demo-footer` and its inner classes, including normal whitespace handling; the native Custom Text wrapper otherwise preserves source line breaks.
+## Private Events
 
-## Saved color repairs and current check
+**Events H - Invitations** (Custom, section 27301). Invitation cards with a double border. Keep `sb-events`, `sb-events__grid` and each whole `sb-invite` card. The double border comes from CSS, so don't imitate it with extra boxes or blank lines.
 
-The current saved Theme (maintainer record) retains the earlier styling and adds narrow label fixes: **Today uses Background text on Dark**, and the **NR/rating chip uses Dark text on Secondary**, including its inner label. These roles are protected from broader date/movie text rules; do not replace them with a universal button color.
+Edit the words and links in the same way as membership. Enquiry links should keep pointing at the Visit page's contact form (`/visit/#contact`).
 
-Keep the forest palette, framed bill of fare and invitation borders. The native label fix is separate from the existing Visit-only form-spacing stylesheet.
+## Events & Late Nights
 
-The saved-fix journal (maintainer record) and current acceptance record (maintainer record) retain the readbacks and scoped public checks. Seven current 390px route scans found no enabled solid-text candidates and retained the approved six palette values. Image/gradient captions are tracked separately: preserve the native dark gradient and light captions, and recheck loaded artwork rather than recoloring from the distant Page background. These checks do not certify every interaction, future content or palette. Older general QA reports keep their separate open boundaries.
+**Prologue - Events Programme** (Custom, section 27299) holds the editorial cards (Classic favourites, Family screenings, Late nights) that link to the Films page. They're words and links only: they don't schedule anything, and they're separate from Private Events.
 
-The earlier rollout Theme baseline (maintainer record) is retained for comparison; use the current saved Theme above when examining this repair.
+## Visit and contact
 
-## Palette controls and examples
+**Prologue - Visit Information** (Custom, section 27279) holds the address, map link and visitor information. The address is a made-up demo address, so replace the address and the map link together for a real cinema.
 
-Change approved color values in **Theme and Style**. The current shell binds Header/Accent independently; do not follow the older Site 170 Dark/Secondary alias instructions. These examples identify the saved role wiring, not proof that every arbitrary color combination is legible. The scoped repairs below now have saved/public evidence; other colors, states and future palette choices still require their own check.
+**Contact H - The Letter** (Generic Form, section 27280) is the contact form. Edit its heading, introduction and fields in the form section. It has three required, full-width fields: Name, Email and "What you have in mind". Where submissions are emailed is set in the form and hasn't been tested on this demo.
 
-| Admin role | Where to look in this design |
-| --- | --- |
-| Primary | The soft “blush” invitation tint and native main-action accents, derived from Primary plus Background. |
-| Secondary | The soft “mint” invitation tint and alternate supporting fills. |
-| Header | The global navigation band. |
-| Accent | The soft “butter” tint, global divider/detail rules and selected decorative accents. |
-| Dark | Wine/ink alias for text, double frames, invitation rules and outlined letter controls. |
-| Background | The paper ground under invitations, menu and letter form; the tint recipes blend into it. |
+## Colours
 
-Buttons can deliberately use a light derived tint instead of solid Primary, with Dark lettering. Do not replace that protected pair with a hardcoded hex. The two picker checks cannot certify every tint, label, hover/focus state or image caption. On the native Showtimes hero, keep the caption backing/shadow treatment and review more than one film backdrop. Advanced status/splash/seat colors retain native semantics and need their own state checks.
+Change these in **Theme & Style** (see [Change colours](start-here.html#change-colours)). This is what each role colours in the Prologue design:
 
-Font choices exported by the picker are requested build settings, not proof that this live design already exposes three independent heading/body/interface font controls. A font change needs a verified native or scoped-module mapping and desktop/phone wrap checks; preserve Material Icons and other glyph fonts.
+| Role | Current colour | What it colours in this design |
+| --- | --- | --- |
+| Primary | `#35674C` | Main buttons and the soft blush invitation tint |
+| Secondary | `#BCCFAD` | The soft mint invitation tint and supporting fills |
+| Accent | `#C0A066` | Gold details, the butter tint and dividers |
+| Dark | `#263D30` | Text, the double frames and invitation rules |
+| Background | `#F6F4E9` | The paper under invitations, menu and the letter form |
+| Header | `#1E342A` | The navigation band |
 
-## Preserve the styling dependencies
+Some buttons use a lighter tint of Primary with Dark text on purpose. After any colour change, check the homepage films, the menu and the membership page on a phone.
 
-| Owner | Keep with the component |
-| --- | --- |
-| Theme and Style → CSS | Current saved Site Theme (maintainer record): global header/drawer, footer, movie-action fixes, hero image/caption adjustments and Site-scoped Home teaser backgrounds. |
-| Each Page → Custom Styles (CSS) | Use that role’s saved export, not a common latest proposal. Examples: Films (maintainer record), Membership (maintainer record), Visit (maintainer record). |
-| Section settings | Native widget configuration, visibility/platform/scheduling, final internal Name/classes, and any actual saved Section CSS. A new Section ID does not transfer these automatically. |
-| Custom body | Preserve the wrapper classes, card/row structure and local href values. Prepared body-reference manifest (maintainer record) helps compare source structure; proposals are not a substitute for the current saved editor body. |
-| Shared footer | Reference HTML (maintainer record) plus the current Theme-owned styles; a copied HTML fragment alone is incomplete. |
+## Fonts
 
-The Home teaser has an extra Theme-owned longhand background layer because INDY’s compiled Custom CSS dropped background shorthand while retaining the text variables. If light text/ink seems to disappear, inspect the painted teaser/card surface and its `--home-ground` role before changing the palette. Preserve the whole scoped dependency rather than adding a per-client color override.
+Prologue uses Cinzel (headings and ornaments) and Cormorant Garamond (text), loaded from the `@import` line at the top of Theme & Style → Custom Styles (CSS). The design's CSS refers to these names directly, so changing fonts is a job for the template maintainer.
 
-## Save and verify the change
+## Leave these alone
 
-1. Record the current Site/Page/Section identity and only the intended field owners. Keep the before body/CSS and screenshot so the maintainer can reverse the narrow change.
-2. Edit the correct native fields or existing Custom nodes. Keep Section Names, native Type, required form settings and maintained wrapper classes stable for routine content edits.
-3. Save, then wait for the settled saved state. Reopen the normal editable Page and compare the actual values/body. A disabled Save plus matching readback is evidence of saving; it does not prove publication.
-4. Preview desktop and an actual 390px browser viewport. Admin’s Mobile Web button can narrow only a container while media queries still use the outer viewport. Wait for the logo/menu, actual widget content and images; a spinner, skeleton or blank captured frame is not finished evidence.
-5. Check the affected route, Home, one other supporting Page, the shared footer and phone drawer if global settings changed. Follow enquiry links to the local Visit route; native routing can drop a fragment, so verify the destination form can be reached.
-6. If the assigned request authorizes release, publish only the changed Page/widget rows and verify `published_with_changes` is cleared. Theme saves are immediate. Check the actual public URL after publication; routine Page release does not require a cache clear or manual hosting deploy. Otherwise stop with saved drafts and a review note.
+- Keep **Show Images** and **Show Description** off in the Food widget.
+- Keep the Visit page's own Custom Styles.
+- **Section names.** The design's CSS is attached to each section, so renaming or replacing a section can drop its styling.
+- **Hidden sections** on these pages. They're older versions kept for reference; switching them on would add duplicate content.
+- **Class names in Custom blocks.** Change the words, not the `class="…"` attributes or wrapper elements.
 
-## Troubleshoot without hiding the cause
+## For the template maintainer
 
-| Symptom | First action |
-| --- | --- |
-| Invitation frames disappear | Check the `.sb-invite` wrapper and saved Page styles. The inner border is an outline with an offset, not an extra HTML card. |
-| First form field covers the introduction or shifts left | Verify the Visit-only field-row `margin:16px 0 0` correction and native Full Width fields. Do not add blank text to push the field down. |
-| Text disappears after a color change | Compare actual foreground and painted background, including derived tints and overlays. Retain the failed role/state and route for the maintainer; do not put a new hex into client CSS. |
-| Custom block loses its layout | Check internal Name, wrapper classes and all Theme/Page/Section CSS owners. A visually similar HTML paste or changed Section name can break the generated scope. |
-| Movie/food widget is empty | Check local catalogue/showing data, Website sales-channel/category binding, native visibility/device/schedule and settled loading. Do not manufacture data with Custom HTML or change commerce settings by assumption. |
-| Live page shows the old style | Compare saved editable values with Page-row publication state and public output. A Theme Save, Page Publish and consumer deploy are separate operations. |
-| Footer is very tall or has invisible links | Check the Theme-owned `.fdp-demo-footer` whitespace/foreground rules and the Custom Text body. Do not rely on the Footer widget CSS field to supply the shared presentation. |
+The Activation team can skip this section.
 
-## Duplicate, copy and Library limits
-
-A duplicated native Page can retain the same slug. Use a separately authorized draft destination and a unique intended path, then read back the actual slug before release; do not publish a duplicate onto an existing route. Keep the current Home assignment and local navigation deliberate.
-
-Copying a Section or an inner card is a structural edit until tested. Keep native settings, final Name/class scope, Custom body, Page styles, any Section styles and shared Theme dependencies together. Verify the repeated result on desktop/phone, including positional colors, links and independent editing. **No generic A–I cross-site copy/paste or Library portability claim is established by these standalone demos.**
-
-The verified K Clubhouse Food pilot is a separate component. Library Add From Library creates a Page; it is not proof of direct insertion of one Section into an existing Page. An intended independent Library copy must be unlinked and read back as Not Linked before local edits. Page imports do not carry global navigation, Theme/footer settings or operational product/showing data automatically. Do not use Force Update as a styling repair.
-
-## Close the support ticket
-
-- Confirm the requested copy/prices/links and the correct local Page/Section IDs.
-- Check native saved state, any authorized publication state, desktop/actual-phone text containment and current foreground/background pairs.
-- Check product/category names and prices, changed CTA destinations, required form fields and shared navigation/footer where affected.
-- Retain before/after screenshots, exact changed fields and readbacks, source versus destination IDs, and any open test boundary.
-- State separately whether form delivery, memberships, ticket purchases, arbitrary palettes, additional card counts or Library/cross-site transfer were tested. They are not certified by a visual pass.
-
-## Open verification and evidence
-
-The Visit form spacing correction was saved/published for this Page separately. Do not replace it with the common supporting stylesheet from another route. The current color repairs are accepted only within the saved/rendered scope above; broader accessibility and delivery testing remain separate.
-
-This guide was updated offline from the current operator’s native readbacks and public checks. Its scoped repair acceptance does not replace the separate open tests or make an older QA report current.
-
-- Current native identity/provenance record (maintainer record).
-- Saved Page export summary (maintainer record) and repair journal (maintainer record).
-- Native food structure evidence (maintainer record); some complete editor values remain unrecorded, so inspect the real widget before changing dormant numeric settings.
-- Phone image review ledger (maintainer record) and auth-button measurements (maintainer record). These are bounded checkpoint evidence, not current all-state accessibility certification.
+- Cinzel was added to the `@import` line; Cormorant Garamond was already there.
+- A day of 22 films is about 1,850px on desktop and 2,470px on a phone.
+- Design CSS lives in three places: Theme & Style → Custom Styles (site-wide), each page's Custom Styles, and each section's gear → Advanced Styling → Custom CSS. Section CSS is automatically prefixed with that section's live class, which uses a different ID from the admin section ID.
+- Custom-block section CSS is re-parsed when saved: comments are removed and any declaration using `var(...)` is dropped, so use literal colours there. Widget sections keep `var()`.
+- Publish with the page row's `published_with_changes` icon. Never use the top-bar publish icon or Trigger Site Deploy.

@@ -363,6 +363,7 @@ dialog::backdrop { background: #132f3db3; backdrop-filter: blur(3px); }
 .documentation-card p { flex: 1; color: var(--muted); }
 .documentation-card a { text-decoration: none; }
 .documentation-note { color: var(--muted); font-size: 12px; }
+.documentation-card--start { margin-top: 28px; border-top-color: #142b3d; max-width: 760px; }
 .documentation-card--showcase { border-top-color: #A37721; }
 .documentation-card--reel { border-top-color: #8E344A; }
 .documentation-card--neon { border-top-color: #087F82; }

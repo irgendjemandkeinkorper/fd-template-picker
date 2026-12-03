@@ -2,8 +2,9 @@ import { SCHEMA, SUPPORTED_SCHEMAS, createModel, buildBuildBrief } from './model
 import { assessBrandColors, normalizeHexColor, BRAND_COLOR_NOTE, contrastRatio, CONTRAST_STANDARD_URL, COLOR_ROLES, COLOR_EXAMPLES, DEFAULT_PALETTE_ROLES, normalizePalette, paletteForState, assessPalette, paletteKey, PALETTE_BINDING_NOTE, paletteProceedStatus, CONTRAST_REVIEW_POLICY, CONTRAST_ACKNOWLEDGMENT } from './colors.mjs';
 import { GUIDE_STEPS, createWorkflow } from './workflow.mjs?v=fonts-1';
 import { HUB_DATA_URL, renderTemplateHub } from './hub.mjs';
-import { renderDocumentation } from './documentation.mjs?v=documentation-1';
+import { renderDocumentation } from './documentation.mjs?v=guides-2';
 import { designName } from './names.mjs';
+import { SEND_ENDPOINT, configFingerprint, sendBrief, wasSent, markSent } from './email.mjs?v=email-1';
 import { FONT_OPTIONS, TYPOGRAPHY_ROLES, typographyForState, typographyKey, normalizeTypography, TYPE_NOTE } from './typography.mjs?v=fonts-1';
 
 const STORAGE_KEY = 'fd-template-picker:guided-selection:v1';
@@ -119,6 +120,7 @@ function renderActions(step) {
   if (step.kind === 'review') {
     right.append(button('Copy link', 'button button--secondary', copyLink), button('Summary ↓', 'button button--secondary', downloadSummary), button('Build brief ↓', 'button button--primary', downloadBuildBrief));
     right.lastElementChild.setAttribute('aria-label', 'Download build brief JSON');
+    if (SEND_ENDPOINT) { const send = button('Email to Activation team', 'button button--primary', () => emailActivationTeam(send)); send.id = 'sendBrief'; right.append(send); refreshSendButton(send); }
   } else {
     const next = button('', 'button button--primary', () => {
       try {
@@ -375,13 +377,33 @@ function downloadFile(content, suffix, type) {
 async function sha256(text) {
   return [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
+async function makeBuildBrief() {
+  const response = await fetch('data/build-modules.json', { cache: 'no-store' });
+  if (!response.ok) throw new Error('Module index unavailable');
+  const moduleText = await response.text();
+  const context = { catalogSha256: await sha256(catalogText), moduleIndexSha256: await sha256(moduleText), moduleIndex: JSON.parse(moduleText) };
+  return buildBuildBrief(catalog, state, location.href, context);
+}
+function showSent(send) { send.textContent = 'Emailed to Activation team ✓'; send.disabled = true; send.title = 'This configuration has already been emailed. Change a choice to send a new one.'; }
+async function refreshSendButton(send) {
+  try { if (wasSent(await configFingerprint(await makeBuildBrief()))) showSent(send); } catch { /* button stays available */ }
+}
+async function emailActivationTeam(send) {
+  send.disabled = true; send.textContent = 'Sending…';
+  try {
+    const brief = await makeBuildBrief(), key = await configFingerprint(brief);
+    if (wasSent(key)) { showSent(send); toast('This configuration was already emailed to the Activation team.'); return; }
+    const result = await sendBrief(brief, workflow.buildCustomerSummary(state));
+    markSent(key); showSent(send);
+    toast(result.status === 'already-sent' ? 'This configuration was already emailed to the Activation team.' : 'Sent. The Activation team has your build brief by email.');
+  } catch (error) {
+    send.disabled = false; send.textContent = 'Email to Activation team';
+    toast(error.message === 'daily-limit' ? 'Sending is paused for today. Download the build brief and email it instead.' : 'The email could not be sent. Try again, or download the build brief instead.');
+  }
+}
 async function downloadBuildBrief() {
   try {
-    const response = await fetch('data/build-modules.json', { cache: 'no-store' });
-    if (!response.ok) throw new Error('Module index unavailable');
-    const moduleText = await response.text();
-    const context = { catalogSha256: await sha256(catalogText), moduleIndexSha256: await sha256(moduleText), moduleIndex: JSON.parse(moduleText) };
-    const brief = buildBuildBrief(catalog, state, location.href, context);
+    const brief = await makeBuildBrief();
     downloadFile(`${JSON.stringify(brief, null, 2)}\n`, 'build-brief.json', 'application/json;charset=utf-8');
     toast('Your build brief is ready for your website team.');
   } catch { toast('The build brief could not load. Your choices are saved; try again or download the summary.'); }
